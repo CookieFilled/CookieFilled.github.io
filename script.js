@@ -73,7 +73,8 @@
     zenlock: "zenlock",
   };
 
-  // Mobile nav
+  // Header scroll state & mobile nav
+  const siteHeader = document.getElementById("site-header");
   const menuToggle = document.getElementById("menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
   if (menuToggle && mobileNav) {
@@ -90,47 +91,65 @@
     });
   }
 
-  // Scroll progress bar
+  // Scroll progress bar + subtle scroll parallax (Suksma image + About watermark)
   const progressBar = document.getElementById("scroll-progress");
-  if (progressBar) {
-    let ticking = false;
-    const updateProgress = () => {
-      const doc = document.documentElement;
-      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
-      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      ticking = false;
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateProgress);
+  const suksmaImg = document.getElementById("suksma-img");
+  const watermark = document.getElementById("watermark");
+  let scrollTicking = false;
+
+  function onScrollFrame() {
+    const sy = window.scrollY;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, sy / max)).toFixed(4)})`;
+    }
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-scrolled", sy > 20);
+    }
+    if (!reducedMotion) {
+      if (suksmaImg) {
+        const rect = suksmaImg.parentElement.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < window.innerHeight) {
+          const t = (rect.top - window.innerHeight / 2) / window.innerHeight;
+          suksmaImg.style.setProperty("--py", `${(-t * 28).toFixed(1)}px`);
+        }
       }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    updateProgress();
+      if (watermark) {
+        const rect = watermark.parentElement.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < window.innerHeight) {
+          const t = (rect.top - window.innerHeight / 2) / window.innerHeight;
+          watermark.style.setProperty("--wy", `${(t * 70).toFixed(1)}px`);
+        }
+      }
+    }
+    scrollTicking = false;
   }
 
-  // Active nav link indicator
+  const scheduleScroll = () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(onScrollFrame);
+    }
+  };
+  window.addEventListener("scroll", scheduleScroll, { passive: true });
+  window.addEventListener("resize", scheduleScroll, { passive: true });
+  onScrollFrame();
+
+  // Active nav indicator
   const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
   if ("IntersectionObserver" in window && navLinks.length > 0) {
-    const sections = navLinks
-      .map((link) => document.getElementById(link.dataset.nav))
-      .filter(Boolean);
-    const navObserver = new IntersectionObserver(
+    const sections = navLinks.map((l) => document.getElementById(l.dataset.nav)).filter(Boolean);
+    const navObs = new IntersectionObserver(
       (entries) => {
         const hit = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (!hit) return;
-        navLinks.forEach((link) => {
-          link.classList.toggle("is-active", link.dataset.nav === hit.target.id);
-        });
+        navLinks.forEach((l) => l.classList.toggle("is-active", l.dataset.nav === hit.target.id));
       },
       { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.3, 0.6] },
     );
-    sections.forEach((sec) => navObserver.observe(sec));
+    sections.forEach((s) => navObs.observe(s));
   }
 
   // Scroll-triggered reveals
@@ -138,24 +157,22 @@
   if (reducedMotion || !("IntersectionObserver" in window)) {
     revealItems.forEach((el) => el.classList.add("is-in"));
   } else {
-    const revealObs = new IntersectionObserver(
+    const revObs = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-in");
-            revealObs.unobserve(entry.target);
+            revObs.unobserve(entry.target);
           }
         }
       },
-      { rootMargin: "0px 0px -48px 0px", threshold: 0.06 },
+      { rootMargin: "0px 0px -48px 0px", threshold: 0.05 },
     );
-    revealItems.forEach((el) => revealObs.observe(el));
-    setTimeout(() => {
-      revealItems.forEach((el) => el.classList.add("is-in"));
-    }, 1800);
+    revealItems.forEach((el) => revObs.observe(el));
+    setTimeout(() => revealItems.forEach((el) => el.classList.add("is-in")), 1800);
   }
 
-  // Spotlight + subtle 3D tilt on cards
+  // Spotlight + subtle 3D tilt + magnetic buttons
   if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
     document.querySelectorAll(".spotlight").forEach((el) => {
       el.addEventListener("pointermove", (event) => {
@@ -166,10 +183,8 @@
         el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
         el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
         if (el.classList.contains("tilt")) {
-          const rx = (0.5 - py) * 4.5;
-          const ry = (px - 0.5) * 4.5;
-          el.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
-          el.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+          el.style.setProperty("--rx", `${((0.5 - py) * 4.2).toFixed(2)}deg`);
+          el.style.setProperty("--ry", `${((px - 0.5) * 4.2).toFixed(2)}deg`);
         }
       });
       el.addEventListener("pointerleave", () => {
@@ -180,7 +195,6 @@
       });
     });
 
-    // Subtle magnetic pull on buttons
     document.querySelectorAll(".magnetic").forEach((btn) => {
       btn.addEventListener("pointermove", (event) => {
         if (event.pointerType === "touch") return;
@@ -195,203 +209,450 @@
     });
   }
 
-  // Interactive hero particle / orbital field
-  const heroBand = document.querySelector(".hero-band");
-  const heroCanvas = document.getElementById("hero-canvas");
-  if (heroCanvas && heroBand) {
-    const ctx = heroCanvas.getContext("2d");
-    const pointer = { x: -9999, y: -9999, active: false };
+  // =========================================================================
+  // 3D HYDROGEN WAVEFUNCTION ORBITAL CLOUD (real spherical harmonics + radial)
+  // =========================================================================
+  const ORBITALS = {
+    "2pz": {
+      label: "2p<sub>z</sub> · n=2 ℓ=1 m=0",
+      eq: "ψ ∝ r e⁻ʳ/² cosθ",
+      rMax: 12,
+      scale: 0.155,
+      fn(r, ct, st, cp) {
+        return r * Math.exp(-r / 2) * ct;
+      },
+      pMax: 0.58,
+    },
+    "3pz": {
+      label: "3p<sub>z</sub> · n=3 ℓ=1 m=0",
+      eq: "ψ ∝ (6−r) r e⁻ʳ/³ cosθ",
+      rMax: 22,
+      scale: 0.088,
+      fn(r, ct) {
+        return (6 - r) * r * Math.exp(-r / 3) * ct;
+      },
+      pMax: 2.35,
+    },
+    "3dz2": {
+      label: "3d<sub>z²</sub> · n=3 ℓ=2 m=0",
+      eq: "ψ ∝ r² e⁻ʳ/³ (3cos²θ−1)",
+      rMax: 21,
+      scale: 0.095,
+      fn(r, ct) {
+        return r * r * Math.exp(-r / 3) * (3 * ct * ct - 1);
+      },
+      pMax: 7.4,
+    },
+    "3dxz": {
+      label: "3d<sub>xz</sub> · n=3 ℓ=2 m=±1",
+      eq: "ψ ∝ r² e⁻ʳ/³ sinθ cosθ cosφ",
+      rMax: 21,
+      scale: 0.095,
+      fn(r, ct, st, cp) {
+        return r * r * Math.exp(-r / 3) * st * ct * cp;
+      },
+      pMax: 2.1,
+    },
+    "4fz3": {
+      label: "4f<sub>z³</sub> · n=4 ℓ=3 m=0",
+      eq: "ψ ∝ r³ e⁻ʳ/⁴ (5cos³θ−3cosθ)",
+      rMax: 30,
+      scale: 0.068,
+      fn(r, ct) {
+        return r * r * r * Math.exp(-r / 4) * (5 * ct * ct * ct - 3 * ct);
+      },
+      pMax: 92,
+    },
+  };
+
+  function sampleOrbital(key, count) {
+    const spec = ORBITALS[key];
+    const pts = new Float32Array(count * 4); // x, y, z, phase(+1/-1)
+    let filled = 0;
+    let guard = 0;
+    const maxTries = count * 120;
+
+    // Estimate peak |psi|^2 * r^2 once via quick coarse search for tight rejection
+    let peak = 0;
+    for (let i = 0; i < 4000; i++) {
+      const r = Math.random() * spec.rMax;
+      const ct = Math.random() * 2 - 1;
+      const st = Math.sqrt(Math.max(0, 1 - ct * ct));
+      const cp = Math.cos(Math.random() * Math.PI * 2);
+      const v = spec.fn(r, ct, st, cp);
+      const p = v * v * r * r;
+      if (p > peak) peak = p;
+    }
+    if (peak <= 0) peak = 1;
+
+    while (filled < count && guard < maxTries) {
+      guard += 1;
+      const r = Math.random() * spec.rMax;
+      const ct = Math.random() * 2 - 1;
+      const st = Math.sqrt(Math.max(0, 1 - ct * ct));
+      const phi = Math.random() * Math.PI * 2;
+      const cp = Math.cos(phi);
+      const v = spec.fn(r, ct, st, cp);
+      const prob = (v * v * r * r) / peak;
+      // Slight gamma lift (<1) reveals subtle radial/outer node shells cleanly
+      if (Math.random() < Math.pow(Math.min(1, prob), 0.72)) {
+        const s = r * spec.scale;
+        const idx = filled * 4;
+        // Map physics z-axis to canvas vertical axis (y)
+        pts[idx] = s * st * cp;
+        pts[idx + 1] = -s * ct;
+        pts[idx + 2] = s * st * Math.sin(phi);
+        pts[idx + 3] = v >= 0 ? 1 : -1;
+        filled += 1;
+      }
+    }
+    return pts;
+  }
+
+  const orbCanvas = document.getElementById("orbital-canvas");
+  const heroSec = document.querySelector(".hero");
+  const orbLabel = document.getElementById("orbital-label");
+  const orbEq = document.getElementById("orbital-eq");
+  const orbBtns = Array.from(document.querySelectorAll(".orb-btn"));
+
+  if (orbCanvas && heroSec) {
+    const ctx = orbCanvas.getContext("2d");
+    const COUNT = 3200;
+    const cache = {};
+    let currentKey = "3dz2";
+    let cur = sampleOrbital(currentKey, COUNT);
+    cache[currentKey] = cur;
+    let from = cur.slice();
+    let target = cur;
+    let morph = 1;
+
+    // Pre-generate crisp soft radial sprites (amber +ψ, blue -ψ) for fast 60fps draws
+    function makeGlowSprite(r, g, b) {
+      const c = document.createElement("canvas");
+      c.width = 24;
+      c.height = 24;
+      const gctx = c.getContext("2d");
+      const grad = gctx.createRadialGradient(12, 12, 0, 12, 12, 12);
+      grad.addColorStop(0, `rgba(${r},${g},${b},1)`);
+      grad.addColorStop(0.28, `rgba(${r},${g},${b},0.65)`);
+      grad.addColorStop(0.65, `rgba(${r},${g},${b},0.16)`);
+      grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      gctx.fillStyle = grad;
+      gctx.fillRect(0, 0, 24, 24);
+      return c;
+    }
+    const spritePos = makeGlowSprite(242, 178, 84);
+    const spriteNeg = makeGlowSprite(107, 172, 240);
+
     let width = 0;
     let height = 0;
-    let nodes = [];
-    let rafHero = null;
+    let rotY = 0.5;
+    let rotX = 0.36;
+    let velY = 0.0028;
+    let velX = 0;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let rafId = null;
     let inView = true;
 
-    function initNodes() {
-      const count = Math.min(72, Math.max(32, Math.floor((width * height) / 18000)));
-      nodes = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.34,
-        vy: (Math.random() - 0.5) * 0.34,
-        r: 1.2 + Math.random() * 1.9,
-        amber: Math.random() > 0.32,
-      }));
-    }
-
-    function resizeHero() {
-      const rect = heroBand.getBoundingClientRect();
+    function resizeOrb() {
+      const rect = heroSec.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      heroCanvas.width = Math.floor(width * dpr);
-      heroCanvas.height = Math.floor(height * dpr);
-      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initNodes();
+      orbCanvas.width = Math.floor(width * dpr);
+      orbCanvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function drawHero() {
-      if (!ctx) return;
+    function switchOrbital(key) {
+      if (!ORBITALS[key] || key === currentKey) return;
+      currentKey = key;
+      if (!cache[key]) cache[key] = sampleOrbital(key, COUNT);
+      from = cur.slice();
+      target = cache[key];
+      morph = reducedMotion ? 1 : 0;
+      if (reducedMotion) cur = target.slice();
+      if (orbLabel) orbLabel.innerHTML = ORBITALS[key].label;
+      if (orbEq) orbEq.textContent = ORBITALS[key].eq;
+      orbBtns.forEach((b) => {
+        const active = b.dataset.orb === key;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      if (rafId === null && inView) rafId = requestAnimationFrame(renderOrb);
+    }
+
+    orbBtns.forEach((btn) => {
+      btn.addEventListener("click", () => switchOrbital(btn.dataset.orb));
+    });
+
+    orbCanvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      velY = 0;
+      velX = 0;
+      orbCanvas.setPointerCapture(e.pointerId);
+    });
+    orbCanvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      velY = dx * 0.0055;
+      velX = dy * 0.0055;
+      rotY += velY;
+      rotX = Math.max(-1.25, Math.min(1.25, rotX + velX));
+    });
+    const endDrag = () => {
+      dragging = false;
+    };
+    orbCanvas.addEventListener("pointerup", endDrag);
+    orbCanvas.addEventListener("pointercancel", endDrag);
+
+    function renderOrb() {
       ctx.clearRect(0, 0, width, height);
 
-      for (const n of nodes) {
-        if (!reducedMotion) {
-          n.x += n.vx;
-          n.y += n.vy;
-          if (n.x < -10) n.x = width + 10;
-          if (n.x > width + 10) n.x = -10;
-          if (n.y < -10) n.y = height + 10;
-          if (n.y > height + 10) n.y = -10;
-
-          if (pointer.active) {
-            const dx = pointer.x - n.x;
-            const dy = pointer.y - n.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 190 && dist > 1) {
-              const pull = (1 - dist / 190) * 0.015;
-              n.vx += (dx / dist) * pull;
-              n.vy += (dy / dist) * pull;
-            }
-          }
-
-          n.vx *= 0.992;
-          n.vy *= 0.992;
-          const speed = Math.hypot(n.vx, n.vy);
-          if (speed < 0.14) {
-            n.vx *= 1.03;
-            n.vy *= 1.03;
-          } else if (speed > 1.1) {
-            n.vx = (n.vx / speed) * 1.1;
-            n.vy = (n.vy / speed) * 1.1;
-          }
+      if (morph < 1) {
+        morph = Math.min(1, morph + 0.032);
+        const e = 1 - Math.pow(1 - morph, 3);
+        for (let i = 0; i < COUNT * 4; i += 4) {
+          cur[i] = from[i] + (target[i] - from[i]) * e;
+          cur[i + 1] = from[i + 1] + (target[i + 1] - from[i + 1]) * e;
+          cur[i + 2] = from[i + 2] + (target[i + 2] - from[i + 2]) * e;
+          cur[i + 3] = e > 0.45 ? target[i + 3] : from[i + 3];
         }
       }
 
-      // Dynamic bond lines between nearby nodes
-      const maxLink = 135;
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < maxLink) {
-            const alpha = (1 - dist / maxLink) * 0.16;
-            ctx.strokeStyle = `rgba(226, 164, 85, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 0.9;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
+      if (!dragging && !reducedMotion) {
+        rotY += velY + 0.0022;
+        rotX = Math.max(-1.1, Math.min(1.1, rotX + velX));
+        velY *= 0.94;
+        velX *= 0.92;
       }
 
-      // Cursor coupling lines
-      if (pointer.active && !reducedMotion) {
-        for (const n of nodes) {
-          const dist = Math.hypot(pointer.x - n.x, pointer.y - n.y);
-          if (dist < 175) {
-            const alpha = (1 - dist / 175) * 0.34;
-            ctx.strokeStyle = `rgba(240, 185, 107, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(pointer.x, pointer.y);
-            ctx.stroke();
-          }
-        }
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+
+      // Anchor orbital right-of-center on wide desktops, centered lower on mobile
+      const cx = width >= 900 ? width * 0.7 : width * 0.52;
+      const cy = width >= 900 ? height * 0.47 : height * 0.44;
+      const scale = Math.min(width, height) * (width >= 900 ? 0.43 : 0.42);
+      const fov = 3.2;
+
+      ctx.globalCompositeOperation = "lighter";
+
+      // Subtle reference nucleus + faint equatorial axis ring
+      ctx.save();
+      ctx.strokeStyle = "rgba(242, 239, 233, 0.07)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, scale * 0.72, scale * 0.72 * Math.abs(sinX) + 4, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      for (let i = 0; i < COUNT; i++) {
+        const idx = i * 4;
+        const x0 = cur[idx];
+        const y0 = cur[idx + 1];
+        const z0 = cur[idx + 2];
+        const phase = cur[idx + 3];
+
+        // Rotate Y then X
+        const x1 = x0 * cosY - z0 * sinY;
+        const z1 = x0 * sinY + z0 * cosY;
+        const y2 = y0 * cosX - z1 * sinX;
+        const z2 = y0 * sinX + z1 * cosX;
+
+        const depth = fov / (fov + z2 + 1.6);
+        if (depth <= 0.1) continue;
+
+        const sx = cx + x1 * scale * depth;
+        const sy = cy + y2 * scale * depth;
+        if (sx < -20 || sx > width + 20 || sy < -20 || sy > height + 20) continue;
+
+        const size = (4.2 + depth * 5.2);
+        const alpha = Math.min(0.88, Math.max(0.08, (depth - 0.36) * 1.18));
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(phase >= 0 ? spritePos : spriteNeg, sx - size / 2, sy - size / 2, size, size);
       }
 
-      for (const n of nodes) {
-        ctx.fillStyle = n.amber
-          ? "rgba(226, 164, 85, 0.58)"
-          : "rgba(247, 240, 230, 0.42)";
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
 
-    function loopHero() {
-      drawHero();
-      if (inView && !document.hidden && !reducedMotion) {
-        rafHero = requestAnimationFrame(loopHero);
+      if (inView && !document.hidden && (!reducedMotion || morph < 1)) {
+        rafId = requestAnimationFrame(renderOrb);
       } else {
-        rafHero = null;
+        rafId = null;
       }
     }
-
-    heroBand.addEventListener("pointermove", (event) => {
-      const rect = heroBand.getBoundingClientRect();
-      pointer.x = event.clientX - rect.left;
-      pointer.y = event.clientY - rect.top;
-      pointer.active = true;
-      heroBand.style.setProperty("--gx", `${((pointer.x / rect.width) * 100).toFixed(1)}%`);
-      heroBand.style.setProperty("--gy", `${((pointer.y / rect.height) * 100).toFixed(1)}%`);
-    });
-    heroBand.addEventListener("pointerleave", () => {
-      pointer.active = false;
-    });
 
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver(
         (entries) => {
           inView = entries.some((e) => e.isIntersecting);
-          if (inView && !reducedMotion && rafHero === null) {
-            rafHero = requestAnimationFrame(loopHero);
+          if (inView && !reducedMotion && rafId === null) {
+            rafId = requestAnimationFrame(renderOrb);
           }
         },
         { threshold: 0.02 },
       );
-      obs.observe(heroBand);
+      obs.observe(heroSec);
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && inView && !reducedMotion && rafHero === null) {
-        rafHero = requestAnimationFrame(loopHero);
+      if (!document.hidden && inView && !reducedMotion && rafId === null) {
+        rafId = requestAnimationFrame(renderOrb);
       }
     });
 
-    window.addEventListener("resize", resizeHero);
-    resizeHero();
-    drawHero();
-    if (!reducedMotion) rafHero = requestAnimationFrame(loopHero);
+    window.addEventListener("resize", () => {
+      resizeOrb();
+      if (rafId === null) renderOrb();
+    });
+    resizeOrb();
+    renderOrb();
   }
 
-  // CommsLink ciphertext shimmer
-  const cipherEl = document.getElementById("cipher-text");
-  if (cipherEl && !reducedMotion) {
-    const hex = "0123456789abcdef";
-    const scramble = () => {
-      const seg = () =>
-        Array.from({ length: 4 }, () => hex[Math.floor(Math.random() * 16)]).join("");
-      cipherEl.textContent = `${seg()} · ${seg()} · ${seg()}`;
-    };
-    let fastTimer = null;
-    const commsCard = cipherEl.closest(".project-card");
-    setInterval(scramble, 2400);
-    if (commsCard) {
-      commsCard.addEventListener("pointerenter", () => {
-        if (!fastTimer) fastTimer = setInterval(scramble, 120);
+  // =========================================================================
+  // LIVE INTERACTIVE DEMOS: PaperGrain, CipherShred, CommsLink
+  // =========================================================================
+
+  // 1) PaperGrain live texture & intensity slider
+  const paperLayer = document.getElementById("paper-layer");
+  const grainRange = document.getElementById("grain-range");
+  const texBtns = Array.from(document.querySelectorAll("[data-texture]"));
+  if (paperLayer) {
+    texBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.texture;
+        paperLayer.className = `live-texture-layer swatch-${mode}`;
+        texBtns.forEach((b) => b.classList.toggle("is-on", b === btn));
       });
-      commsCard.addEventListener("pointerleave", () => {
-        if (fastTimer) {
-          clearInterval(fastTimer);
-          fastTimer = null;
-        }
+    });
+    if (grainRange) {
+      grainRange.addEventListener("input", () => {
+        paperLayer.style.opacity = String(Number(grainRange.value) / 100);
       });
     }
   }
 
-  // Sliding pill filter tabs + search
+  // 2) CipherShred interactive DoD 3-pass hex overwrite matrix
+  const hexMatrix = document.getElementById("hex-matrix");
+  const shredBtn = document.getElementById("shred-run");
+  const shredStatus = document.getElementById("shred-status");
+  if (hexMatrix && shredBtn && shredStatus) {
+    const CELL_COUNT = 24;
+    const hexByte = () =>
+      Math.floor(Math.random() * 256)
+        .toString(16)
+        .padStart(2, "0")
+        .toUpperCase();
+    const cells = [];
+    for (let i = 0; i < CELL_COUNT; i++) {
+      const span = document.createElement("span");
+      span.className = "hex-cell";
+      span.textContent = hexByte();
+      hexMatrix.appendChild(span);
+      cells.push(span);
+    }
+
+    let running = false;
+    function runPass() {
+      if (running) return;
+      running = true;
+      shredBtn.disabled = true;
+      const stages = [
+        { label: "pass 1/3: 0x00", cls: "is-zero", gen: () => "00" },
+        { label: "pass 2/3: 0xFF", cls: "is-ff", gen: () => "FF" },
+        { label: "pass 3/3: rand", cls: "is-rand", gen: hexByte },
+      ];
+      let s = 0;
+      let idx = 0;
+      shredStatus.textContent = stages[0].label;
+
+      const tick = () => {
+        const st = stages[s];
+        const cell = cells[idx];
+        cell.className = `hex-cell ${st.cls}`;
+        cell.textContent = st.gen();
+        idx += 1;
+        if (idx >= CELL_COUNT) {
+          idx = 0;
+          s += 1;
+          if (s >= stages.length) {
+            shredStatus.textContent = "done: scrubbed";
+            running = false;
+            shredBtn.disabled = false;
+            shredBtn.textContent = "Run again";
+            return;
+          }
+          shredStatus.textContent = stages[s].label;
+        }
+        setTimeout(tick, 28);
+      };
+      tick();
+    }
+    shredBtn.addEventListener("click", runPass);
+  }
+
+  // 3) CommsLink REAL browser Web Crypto AES-GCM-256 live encryption
+  const cryptoInput = document.getElementById("crypto-input");
+  const cryptoOut = document.getElementById("crypto-out");
+  const cryptoMode = document.getElementById("crypto-mode");
+  if (cryptoInput && cryptoOut) {
+    let aesKey = null;
+    const toHex = (buf) =>
+      Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+
+    async function initCrypto() {
+      if (!window.crypto || !window.crypto.subtle) {
+        if (cryptoMode) cryptoMode.textContent = "unavailable";
+        cryptoOut.textContent = "Web Crypto requires HTTPS or localhost.";
+        return;
+      }
+      try {
+        aesKey = await window.crypto.subtle.generateKey(
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt"],
+        );
+        await encryptNow();
+      } catch {
+        cryptoOut.textContent = "Could not initialize AES-GCM in this browser.";
+      }
+    }
+
+    async function encryptNow() {
+      if (!aesKey) return;
+      const text = cryptoInput.value || "";
+      const iv = window.crypto.getRandomValues(new Uint8Array(12));
+      const data = new TextEncoder().encode(text);
+      const cipher = await window.crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, data);
+      const hex = toHex(cipher);
+      cryptoOut.textContent = `iv:${toHex(iv).slice(0, 12)} · ct:${hex.slice(0, 56)}${hex.length > 56 ? "…" : ""}`;
+    }
+
+    cryptoInput.addEventListener("input", encryptNow);
+    initCrypto();
+  }
+
+  // =========================================================================
+  // Filter tabs (sliding pill) + Search
+  // =========================================================================
   const tabsWrap = document.getElementById("filter-tabs");
   const tabPill = document.getElementById("tab-pill");
   const tabs = Array.from(document.querySelectorAll(".tab"));
   const searchInput = document.getElementById("project-search");
   const featuredCards = Array.from(document.querySelectorAll("#featured-grid .project-card"));
-  const moreItems = Array.from(document.querySelectorAll("#more-list .compact-item"));
+  const moreItems = Array.from(document.querySelectorAll("#more-list .archive-row"));
   const moreWrap = document.getElementById("more-wrap");
   const emptyState = document.getElementById("empty-state");
   const resetFilter = document.getElementById("reset-filter");
@@ -453,16 +714,11 @@
   });
 
   window.addEventListener("resize", () => {
-    const active = tabs.find((t) => t.classList.contains("is-active"));
-    movePill(active);
-  });
-  requestAnimationFrame(() => {
     movePill(tabs.find((t) => t.classList.contains("is-active")));
   });
+  requestAnimationFrame(() => movePill(tabs.find((t) => t.classList.contains("is-active"))));
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => {
-      movePill(tabs.find((t) => t.classList.contains("is-active")));
-    });
+    document.fonts.ready.then(() => movePill(tabs.find((t) => t.classList.contains("is-active"))));
   }
 
   if (searchInput) searchInput.addEventListener("input", applyFilters);
@@ -480,7 +736,7 @@
     });
   }
 
-  // Project notes modal (native <dialog>)
+  // Native <dialog> notes modal
   const dialog = document.getElementById("project-dialog");
   const dialogMeta = document.getElementById("dialog-meta");
   const dialogTitle = document.getElementById("dialog-title");
@@ -492,18 +748,15 @@
   function openProject(id) {
     const info = PROJECT_DETAILS[id];
     if (!info || !dialog) return;
-
     dialogMeta.textContent = info.meta;
     dialogTitle.textContent = info.title;
     dialogDesc.textContent = info.desc;
-
     dialogNotes.replaceChildren();
     info.notes.forEach((line) => {
       const li = document.createElement("li");
       li.textContent = line;
       dialogNotes.appendChild(li);
     });
-
     dialogActions.replaceChildren();
     info.links.forEach((link) => {
       const a = document.createElement("a");
@@ -514,22 +767,20 @@
       a.textContent = link.label;
       dialogActions.appendChild(a);
     });
-
     dialog.showModal();
   }
 
   document.querySelectorAll("[data-open]").forEach((btn) => {
     btn.addEventListener("click", () => openProject(btn.dataset.open));
   });
-
   if (dialogClose && dialog) {
     dialogClose.addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
     });
   }
 
-  // Copy email button
+  // Copy email
   const copyBtn = document.getElementById("copy-email");
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
@@ -563,7 +814,7 @@
     });
   }
 
-  // CookieFilled crumb burst easter egg
+  // Cookie crumb physics easter egg
   const cookieBtn = document.getElementById("cookie-btn");
   const cookieCountEl = document.getElementById("cookie-count");
   const cookieMsgEl = document.getElementById("cookie-msg");
@@ -609,23 +860,22 @@
       { fill: "#3b2013", shade: "#1b0e08" },
       { fill: "#f2e7db", shade: "#b8a898" },
     ];
-
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 24; i++) {
       const pal = palettes[Math.floor(Math.random() * palettes.length)];
       const angle = (Math.random() - 0.5) * Math.PI * 1.4 - Math.PI / 2;
-      const speed = 2 + Math.random() * 4.4;
+      const speed = 2.2 + Math.random() * 4.5;
       particles.push({
         x,
         y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed - 1.5,
         rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.25,
-        pts: makePolygon(2 + Math.random() * 3.5, 5),
+        vRot: (Math.random() - 0.5) * 0.26,
+        pts: makePolygon(2 + Math.random() * 3.6, 5),
         fill: pal.fill,
         shade: pal.shade,
         life: 0,
-        maxLife: 60 + Math.random() * 35,
+        maxLife: 62 + Math.random() * 34,
       });
     }
 
@@ -686,21 +936,15 @@
           cookies === 1 ? "1 taken." : cookies >= 10 ? "Okay, that's plenty." : "";
       }
       const rect = cookieBtn.getBoundingClientRect();
-      const x = event.clientX || rect.left + rect.width / 2;
-      const y = event.clientY || rect.top;
-      dropCrumbs(x, y);
+      dropCrumbs(event.clientX || rect.left + rect.width / 2, event.clientY || rect.top);
     });
   }
 
-  // Refresh public repo stats from GitHub when reachable
+  // Live GitHub API refresh
   function formatMonthYear(iso) {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return null;
-    return d.toLocaleDateString("en-US", {
-      month: "short",
-      year: "numeric",
-      timeZone: "UTC",
-    });
+    return d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
   }
 
   Promise.all([
@@ -742,9 +986,7 @@
           }
         }
         const starsEl = document.getElementById("stat-stars");
-        if (starsEl) {
-          starsEl.textContent = String(totalStars);
-        }
+        if (starsEl) starsEl.textContent = String(totalStars);
       }
     })
     .catch(() => {

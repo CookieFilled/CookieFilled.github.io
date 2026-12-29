@@ -6,7 +6,7 @@
     <title>Rudransh Kumar (@CookieFilled)</title>
     <meta
       name="description"
-      content="Rudransh Kumar, BS-MS student at IACS (2025-2030). Working on quantum chemistry file parsers, scientific Python I/O, and small Rust tools."
+      content="Rudransh Kumar, BS-MS student at IACS (2026-2031). Working on quantum chemistry file parsers, scientific Python I/O, and small Rust tools."
     />
     <meta property="og:title" content="Rudransh Kumar (@CookieFilled)" />
     <meta
@@ -17,12 +17,12 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231C1815'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23D99B4E'/%3E%3Ccircle cx='12.5' cy='13' r='1.7' fill='%232A1B10'/%3E%3Ccircle cx='19.5' cy='14.5' r='1.5' fill='%232A1B10'/%3E%3Ccircle cx='15' cy='19.5' r='1.8' fill='%232A1B10'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1014'/%3E%3Ccircle cx='16' cy='11' r='5' fill='%23E8A849'/%3E%3Ccircle cx='16' cy='21' r='5' fill='%236BA6E8'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -31,11 +31,14 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header" id="site-header">
       <div class="wrap header-inner">
         <a href="#top" class="brand">
-          <span class="brand-dot" aria-hidden="true"></span>
-          @CookieFilled
+          <span class="brand-mark" aria-hidden="true">
+            <span class="m-pos"></span>
+            <span class="m-neg"></span>
+          </span>
+          <span>@CookieFilled</span>
         </a>
 
         <nav class="nav-desktop" aria-label="Primary">
@@ -77,29 +80,36 @@
     </header>
 
     <main id="top">
-      <section class="hero-band">
-        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-        <div class="hero-grid-bg" aria-hidden="true"></div>
-        <div class="hero-glow" aria-hidden="true"></div>
+      <!-- FULL-VIEWPORT INTERACTIVE 3D HYDROGEN ORBITAL HERO -->
+      <section class="hero" aria-label="Introduction">
+        <canvas class="orbital-canvas" id="orbital-canvas" aria-hidden="true"></canvas>
+        <div class="hero-vignette" aria-hidden="true"></div>
 
-        <div class="wrap hero">
-          <div class="hero-main">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
             <p class="hero-kicker hero-in" style="--d: 0ms">
               <span class="pulse-dot" aria-hidden="true"></span>
-              Kolkata, India · @CookieFilled
+              <span>Kolkata, India</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>IACS BS-MS '31</span>
             </p>
-            <h1 class="hero-in" style="--d: 70ms">Rudransh Kumar</h1>
-            <p class="hero-role hero-in" style="--d: 140ms">
-              BS-MS Computer Science (1st Year), IACS Kolkata · Expected 2030
+
+            <h1 class="hero-title hero-in" style="--d: 60ms">
+              Rudransh<br />Kumar
+            </h1>
+
+            <p class="hero-role hero-in" style="--d: 130ms">
+              BS-MS Computer Science (1st Year), IACS Kolkata · Expected 2031
             </p>
-            <p class="hero-bio hero-in" style="--d: 210ms">
+
+            <p class="hero-bio hero-in" style="--d: 200ms">
               I mostly write in Python and C, building scientific file parsers, small desktop tools,
               and a few web apps for quantum chemistry. Right now I spend most of my free time
               digging through wavefunction and logfile formats like Molden, FCHK, MWFN, ORCA, and
               ROOT.
             </p>
 
-            <div class="hero-actions hero-in" style="--d: 280ms">
+            <div class="hero-actions hero-in" style="--d: 270ms">
               <a
                 href="./Rudransh_Kumar_Resume.pdf"
                 target="_blank"
@@ -118,115 +128,142 @@
             </div>
           </div>
 
-          <aside class="profile-card spotlight tilt hero-in" style="--d: 190ms" aria-label="GitHub profile summary">
-            <div class="profile-head">
-              <img
-                src="https://avatars.githubusercontent.com/u/225464543?v=4"
-                alt="Rudransh Kumar GitHub avatar"
-                class="avatar"
-                width="52"
-                height="52"
-              />
-              <div>
-                <p class="profile-handle">@CookieFilled</p>
-                <p class="profile-sub">GitHub since 2025</p>
-              </div>
+          <div class="orbital-hud hero-in" style="--d: 320ms">
+            <div class="orbital-hud-top">
+              <span class="hud-label" id="orbital-label">3d<sub>z²</sub> · n=3 ℓ=2 m=0</span>
+              <span class="hud-hint">drag to rotate</span>
             </div>
 
-            <dl class="profile-stats">
-              <div>
-                <dt>Public repos</dt>
-                <dd id="stat-repos" data-count>18</dd>
-              </div>
-              <div>
-                <dt>Scientific forks</dt>
-                <dd>2</dd>
-              </div>
-              <div>
-                <dt>Total stars</dt>
-                <dd id="stat-stars" data-count>12</dd>
-              </div>
-              <div>
-                <dt>Graduating</dt>
-                <dd>2030</dd>
-              </div>
-              <div>
-                <dt>ORCID</dt>
-                <dd>
-                  <a
-                    href="https://orcid.org/0009-0007-1490-9994"
-                    target="_blank"
-                    rel="noreferrer"
-                    class="text-link"
-                    >0009-0007-1490-9994</a
-                  >
-                </dd>
-              </div>
-            </dl>
-          </aside>
+            <div class="orbital-switch" role="tablist" aria-label="Hydrogen orbital selector">
+              <button type="button" class="orb-btn" data-orb="2pz" role="tab" aria-selected="false">
+                2p<sub>z</sub>
+              </button>
+              <button type="button" class="orb-btn" data-orb="3pz" role="tab" aria-selected="false">
+                3p<sub>z</sub>
+              </button>
+              <button
+                type="button"
+                class="orb-btn is-active"
+                data-orb="3dz2"
+                role="tab"
+                aria-selected="true"
+              >
+                3d<sub>z²</sub>
+              </button>
+              <button type="button" class="orb-btn" data-orb="3dxz" role="tab" aria-selected="false">
+                3d<sub>xz</sub>
+              </button>
+              <button type="button" class="orb-btn" data-orb="4fz3" role="tab" aria-selected="false">
+                4f<sub>z³</sub>
+              </button>
+            </div>
+
+            <div class="phase-legend">
+              <span><i class="swatch-pos"></i>+ψ</span>
+              <span><i class="swatch-neg"></i>−ψ</span>
+              <span class="hud-eq" id="orbital-eq">ψ ∝ r² e⁻ʳ/³ (3cos²θ−1)</span>
+            </div>
+          </div>
         </div>
 
-        <a href="#open-source" class="scroll-cue" aria-label="Scroll to Open source">
-          <span class="scroll-cue-line" aria-hidden="true"></span>
-        </a>
+        <div class="hero-ledger">
+          <div class="wrap ledger-grid">
+            <div class="ledger-item">
+              <span class="ledger-k">Public repos</span>
+              <span class="ledger-v" id="stat-repos">18</span>
+            </div>
+            <div class="ledger-item">
+              <span class="ledger-k">Scientific forks</span>
+              <span class="ledger-v">2</span>
+            </div>
+            <div class="ledger-item">
+              <span class="ledger-k">Total stars</span>
+              <span class="ledger-v" id="stat-stars">12</span>
+            </div>
+            <div class="ledger-item">
+              <span class="ledger-k">Graduating</span>
+              <span class="ledger-v">2031</span>
+            </div>
+            <div class="ledger-item ledger-orcid">
+              <span class="ledger-k">ORCID</span>
+              <a
+                href="https://orcid.org/0009-0007-1490-9994"
+                target="_blank"
+                rel="noreferrer"
+                class="ledger-v link-amber"
+                >0009-0007-1490-9994</a
+              >
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section id="open-source" class="band">
+      <!-- OPEN SOURCE: ARCHITECTURAL FULL-WIDTH LEDGER -->
+      <section id="open-source" class="section">
         <div class="wrap">
           <div class="section-head reveal">
-            <h2>Open source</h2>
-            <p>
-              Open PRs in both repos below (nothing merged yet).
-            </p>
+            <span class="section-index">01</span>
+            <div class="section-title-group">
+              <h2>Open source</h2>
+              <p>Open PRs in both repos below (nothing merged yet).</p>
+            </div>
           </div>
 
-          <div class="oss-grid">
-            <article class="card oss-card spotlight tilt reveal" style="--delay: 60ms">
-              <div>
-                <p class="eyebrow">Chemistry I/O</p>
-                <h3 class="mono-title">theochem/iodata</h3>
-                <p class="card-text">
+          <div class="oss-ledger">
+            <article class="oss-row reveal" style="--delay: 40ms">
+              <div class="oss-meta">
+                <span class="oss-domain">Chemistry I/O</span>
+                <span class="mono-dim" data-repo-date="iodata">Dec 2026</span>
+              </div>
+              <div class="oss-main">
+                <h3>theochem/iodata</h3>
+                <p>
                   Working on chemistry file parsers (MWFN, FCHK, ORCA) and checking precision across
                   format conversions.
                 </p>
               </div>
-              <div class="card-foot">
-                <span class="mono-dim" data-repo-date="iodata">Dec 2026</span>
-                <div class="card-links">
-                  <a href="https://github.com/theochem/iodata" target="_blank" rel="noreferrer"
-                    >Upstream</a
-                  >
-                  <a href="https://github.com/CookieFilled/iodata" target="_blank" rel="noreferrer"
-                    >Fork</a
-                  >
-                </div>
+              <div class="oss-actions">
+                <a href="https://github.com/theochem/iodata" target="_blank" rel="noreferrer"
+                  >Upstream ↗</a
+                >
+                <a
+                  href="https://github.com/CookieFilled/iodata"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="accent-link"
+                  >Fork ↗</a
+                >
               </div>
             </article>
 
-            <article class="card oss-card spotlight tilt reveal" style="--delay: 140ms">
-              <div>
-                <p class="eyebrow">Physics I/O</p>
-                <h3 class="mono-title">scikit-hep/uproot</h3>
-                <p class="card-text">
+            <article class="oss-row reveal" style="--delay: 110ms">
+              <div class="oss-meta">
+                <span class="oss-domain">Physics I/O</span>
+                <span class="mono-dim" data-repo-date="uproot">Dec 2026</span>
+              </div>
+              <div class="oss-main">
+                <h3>scikit-hep/uproot</h3>
+                <p>
                   Looking into ROOT file reading in Python, mainly NumPy interop and C++ STL edge
                   cases.
                 </p>
               </div>
-              <div class="card-foot">
-                <span class="mono-dim" data-repo-date="uproot">Dec 2026</span>
-                <div class="card-links">
-                  <a href="https://github.com/scikit-hep/uproot" target="_blank" rel="noreferrer"
-                    >Upstream</a
-                  >
-                  <a href="https://github.com/CookieFilled/uproot" target="_blank" rel="noreferrer"
-                    >Fork</a
-                  >
-                </div>
+              <div class="oss-actions">
+                <a href="https://github.com/scikit-hep/uproot" target="_blank" rel="noreferrer"
+                  >Upstream ↗</a
+                >
+                <a
+                  href="https://github.com/CookieFilled/uproot"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="accent-link"
+                  >Fork ↗</a
+                >
               </div>
             </article>
           </div>
 
-          <p class="oss-note reveal" style="--delay: 180ms">
+          <p class="oss-note reveal" style="--delay: 160ms">
             Also keeping a recent fork of
             <a href="https://github.com/CookieFilled/Dendrite" target="_blank" rel="noreferrer"
               >Dendrite</a
@@ -235,14 +272,18 @@
         </div>
       </section>
 
-      <section id="projects" class="section">
+      <!-- PROJECTS: SPOTLIGHT + LIVE INTERACTIVE DEMOS -->
+      <section id="projects" class="section section-alt">
         <div class="wrap">
           <div class="section-head reveal">
-            <h2>Projects</h2>
-            <p>A few projects I've worked on, plus smaller tools below.</p>
+            <span class="section-index">02</span>
+            <div class="section-title-group">
+              <h2>Projects</h2>
+              <p>A few projects I've worked on, plus smaller tools below.</p>
+            </div>
           </div>
 
-          <div class="filter-bar reveal" style="--delay: 60ms">
+          <div class="filter-bar reveal" style="--delay: 40ms">
             <div class="tabs" id="filter-tabs" role="tablist" aria-label="Filter projects">
               <div class="tab-pill" id="tab-pill" aria-hidden="true"></div>
               <button type="button" class="tab is-active" data-filter="all" aria-selected="true">
@@ -273,20 +314,32 @@
             </div>
           </div>
 
-          <div class="projects-grid" id="featured-grid">
+          <!-- FEATURED SHOWCASE -->
+          <div class="showcase" id="featured-grid">
+            <!-- SUKSMA: FULL-BLEED CINEMATIC SPLIT WITH SCROLL PARALLAX -->
             <article
-              class="card project-card lead-card spotlight reveal"
+              class="feature-lead project-card spotlight reveal"
               data-id="suksma"
               data-category="science"
               data-search="suksma quantum chemistry pyscf qc-iodata molden mcp typescript dft hf"
             >
-              <div class="lead-media">
-                <img
-                  src="./assets/suksma-landing.png"
-                  alt="Screenshot of the Sūkṣma quantum chemistry web app landing page"
-                />
+              <div class="browser-frame">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="b-dots"><i></i><i></i><i></i></span>
+                  <span class="b-url">suksma-alpha.vercel.app</span>
+                  <span class="b-status"><span class="pulse-dot tiny"></span>live</span>
+                </div>
+                <div class="browser-viewport">
+                  <img
+                    src="./assets/suksma-landing.png"
+                    alt="Screenshot of the Sūkṣma quantum chemistry web app landing page"
+                    class="parallax-img"
+                    id="suksma-img"
+                  />
+                </div>
               </div>
-              <div class="project-body">
+
+              <div class="feature-copy">
                 <div>
                   <div class="meta-row">
                     <span class="lang"><span class="dot dot-ts"></span>TypeScript</span>
@@ -295,196 +348,218 @@
                     </span>
                   </div>
                   <h3>Sūkṣma</h3>
-                  <p class="card-text">
+                  <p class="feature-desc">
                     Browser quantum chemistry workbench backed by PySCF 2.9.0 (libcint / libxc),
                     qc-iodata 1.0.1 Molden round-trip checks, and PubChem 3D coordinate lookup.
                     Submitted to the Open Agentic Web Challenge (results pending).
                   </p>
-                </div>
-                <div class="card-foot">
-                  <span class="mono-dim">PySCF · qc-iodata · MCP</span>
-                  <div class="card-links">
-                    <button type="button" class="link-btn" data-open="suksma">Notes</button>
-                    <a
-                      href="https://suksma-alpha.vercel.app"
-                      target="_blank"
-                      rel="noreferrer"
-                      class="live-link"
-                      ><span class="pulse-dot small" aria-hidden="true"></span>Live</a
-                    >
-                    <a href="https://github.com/CookieFilled/Suksma" target="_blank" rel="noreferrer"
-                      >Repo</a
-                    >
+                  <div class="chip-row">
+                    <span>PySCF 2.9.0</span>
+                    <span>qc-iodata 1.0.1</span>
+                    <span>Molden</span>
+                    <span>MCP HTTP</span>
                   </div>
+                </div>
+
+                <div class="feature-foot">
+                  <button type="button" class="btn btn-secondary btn-sm" data-open="suksma">
+                    Notes
+                  </button>
+                  <a
+                    href="https://suksma-alpha.vercel.app"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="btn btn-primary btn-sm"
+                    >Open Live ↗</a
+                  >
+                  <a
+                    href="https://github.com/CookieFilled/Suksma"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="text-link"
+                    >Repo ↗</a
+                  >
                 </div>
               </div>
             </article>
 
-            <article
-              class="card project-card spotlight tilt reveal"
-              style="--delay: 50ms"
-              data-id="papergrain"
-              data-category="tools"
-              data-search="papergrain rust win32 windows overlay texture mit"
-            >
-              <div class="preview preview-paper" aria-hidden="true">
-                <div class="preview-top">
-                  <span>papergrain.exe</span>
-                  <span>&lt;1 MB · Win32</span>
+            <!-- INTERACTIVE BENTO TRIO -->
+            <div class="bento-trio">
+              <!-- PAPERGRAIN: LIVE TEXTURE & OPACITY PLAYGROUND -->
+              <article
+                class="bento-card project-card spotlight tilt reveal"
+                data-id="papergrain"
+                data-category="tools"
+                data-search="papergrain rust win32 windows overlay texture mit"
+                id="papergrain-card"
+              >
+                <div class="live-texture-layer swatch-fine" id="paper-layer" aria-hidden="true"></div>
+                <div class="demo-panel">
+                  <div class="demo-head">
+                    <span>papergrain.exe · interactive</span>
+                    <span class="mono-dim">&lt;1 MB · Win32</span>
+                  </div>
+                  <div class="paper-controls">
+                    <button type="button" class="mini-btn is-on" data-texture="fine">Fine</button>
+                    <button type="button" class="mini-btn" data-texture="coarse">Coarse</button>
+                    <button type="button" class="mini-btn" data-texture="lines">Lines</button>
+                    <button type="button" class="mini-btn" data-texture="parchment">
+                      Parchment
+                    </button>
+                  </div>
+                  <label class="opacity-slider">
+                    <span>Grain</span>
+                    <input
+                      type="range"
+                      id="grain-range"
+                      min="10"
+                      max="100"
+                      value="55"
+                      aria-label="Paper grain overlay intensity"
+                    />
+                  </label>
                 </div>
-                <div class="swatch-row">
-                  <div class="swatch">
-                    <div class="swatch-box swatch-fine"></div>
-                    <span>Fine</span>
-                  </div>
-                  <div class="swatch">
-                    <div class="swatch-box swatch-coarse"></div>
-                    <span>Coarse</span>
-                  </div>
-                  <div class="swatch">
-                    <div class="swatch-box swatch-lines"></div>
-                    <span>Lines</span>
-                  </div>
-                  <div class="swatch">
-                    <div class="swatch-box swatch-parchment"></div>
-                    <span>Parchment</span>
-                  </div>
-                </div>
-              </div>
-              <div class="project-body">
-                <div>
-                  <div class="meta-row">
-                    <span class="lang"><span class="dot dot-rs"></span>Rust</span>
-                    <span class="mono-dim">
-                      <span data-repo-stars="papergrain">1 ★</span><span data-repo-date="papergrain">Sep 2026</span>
-                    </span>
-                  </div>
-                  <h3>PaperGrain</h3>
-                  <p class="card-text">
-                    Click-through paper grain overlay for Windows 10/11 built directly on the Win32
-                    API. Under 1 MB with no WebView2 or .NET runtime.
-                  </p>
-                </div>
-                <div class="card-foot">
-                  <span class="mono-dim">Rust · Win32</span>
-                  <div class="card-links">
-                    <button type="button" class="link-btn" data-open="papergrain">Notes</button>
-                    <a
-                      href="https://github.com/CookieFilled/papergrain"
-                      target="_blank"
-                      rel="noreferrer"
-                      >Repo</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </article>
 
-            <article
-              class="card project-card spotlight tilt reveal"
-              style="--delay: 120ms"
-              data-id="ciphershred"
-              data-category="tools"
-              data-search="ciphershred python security dod gutmann overwrite shred"
-            >
-              <div class="preview preview-term preview-shred" aria-hidden="true">
-                <div class="preview-top">
-                  <span>ciphershred</span>
-                  <span>DoD / Gutmann</span>
-                </div>
-                <div class="term-rows">
-                  <div class="shred-row" style="--i: 0"><span class="amber">01/03</span><span>0x00000000</span><span class="dim">zero</span></div>
-                  <div class="shred-row" style="--i: 1"><span class="amber">02/03</span><span>0xFFFFFFFF</span><span class="dim">ones</span></div>
-                  <div class="shred-row" style="--i: 2"><span class="amber">03/03</span><span>urandom()</span><span class="dim">rand</span></div>
-                  <div class="shred-row" style="--i: 3"><span class="amber">scrub</span><span>rename + unlink</span><span class="dim">meta</span></div>
-                </div>
-                <div class="shred-progress"><span></span></div>
-              </div>
-              <div class="project-body">
-                <div>
-                  <div class="meta-row">
-                    <span class="lang"><span class="dot dot-py"></span>Python</span>
-                    <span class="mono-dim">
-                      <span data-repo-stars="ciphershred" hidden></span><span data-repo-date="ciphershred">Mar 2026</span>
-                    </span>
+                <div class="bento-body">
+                  <div>
+                    <div class="meta-row">
+                      <span class="lang"><span class="dot dot-rs"></span>Rust</span>
+                      <span class="mono-dim">
+                        <span data-repo-stars="papergrain">1 ★</span><span data-repo-date="papergrain">Sep 2026</span>
+                      </span>
+                    </div>
+                    <h3>PaperGrain</h3>
+                    <p class="card-text">
+                      Click-through paper grain overlay for Windows 10/11 built directly on the
+                      Win32 API. Under 1 MB with no WebView2 or .NET runtime.
+                    </p>
                   </div>
-                  <h3>CipherShred</h3>
-                  <p class="card-text">
-                    Python file overwrite tool implementing DoD 5220.22-M and 35-pass Gutmann
-                    schedules on background threads, plus filename and metadata cleanup.
-                  </p>
-                </div>
-                <div class="card-foot">
-                  <span class="mono-dim">Python · Threading</span>
-                  <div class="card-links">
-                    <button type="button" class="link-btn" data-open="ciphershred">Notes</button>
-                    <a
-                      href="https://github.com/CookieFilled/CipherShred"
-                      target="_blank"
-                      rel="noreferrer"
-                      >Repo</a
-                    >
+                  <div class="card-foot">
+                    <span class="mono-dim">Rust · Win32</span>
+                    <div class="card-links">
+                      <button type="button" class="link-btn" data-open="papergrain">Notes</button>
+                      <a
+                        href="https://github.com/CookieFilled/papergrain"
+                        target="_blank"
+                        rel="noreferrer"
+                        >Repo ↗</a
+                      >
+                    </div>
                   </div>
                 </div>
-              </div>
-            </article>
+              </article>
 
-            <article
-              class="card project-card spotlight tilt reveal"
-              style="--delay: 190ms"
-              data-id="commslink"
-              data-category="web"
-              data-search="commslink firebase web crypto aes-gcm encrypted chat javascript"
-            >
-              <div class="preview preview-term preview-comms" aria-hidden="true">
-                <div class="preview-top">
-                  <span>commslink</span>
-                  <span>Web Crypto</span>
-                </div>
-                <div class="term-rows">
-                  <div><span class="amber">alg</span><span>AES-GCM-256</span><span class="dim">client</span></div>
-                  <div><span class="amber">sync</span><span>Firebase RTDB</span><span class="dim">room</span></div>
-                  <div><span class="amber">data</span><span class="cipher-text" id="cipher-text">7f3a · c91e · b402</span><span class="dim">e2e</span></div>
-                </div>
-                <span class="preview-foot">keys stay in the browser</span>
-              </div>
-              <div class="project-body">
-                <div>
-                  <div class="meta-row">
-                    <span class="lang"><span class="dot dot-js"></span>JavaScript</span>
-                    <span class="mono-dim">
-                      <span data-repo-stars="commslink">1 ★</span><span data-repo-date="commslink">Mar 2026</span>
-                    </span>
+              <!-- CIPHERSHRED: INTERACTIVE MULTI-PASS OVERWRITE MATRIX -->
+              <article
+                class="bento-card project-card spotlight tilt reveal"
+                style="--delay: 70ms"
+                data-id="ciphershred"
+                data-category="tools"
+                data-search="ciphershred python security dod gutmann overwrite shred"
+              >
+                <div class="demo-panel shred-panel">
+                  <div class="demo-head">
+                    <span id="shred-status">pass: idle</span>
+                    <button type="button" class="mini-btn is-on" id="shred-run">Run DoD pass</button>
                   </div>
-                  <h3>CommsLink</h3>
-                  <p class="card-text">
-                    Real-time encrypted chat room with image sharing. Messages are encrypted on the
-                    client using the browser Web Crypto AES-GCM API before syncing via Firebase.
-                  </p>
+                  <div class="hex-matrix" id="hex-matrix" aria-hidden="true"></div>
                 </div>
-                <div class="card-foot">
-                  <span class="mono-dim">Web Crypto · Firebase</span>
-                  <div class="card-links">
-                    <button type="button" class="link-btn" data-open="commslink">Notes</button>
-                    <a
-                      href="https://commslink.vercel.app"
-                      target="_blank"
-                      rel="noreferrer"
-                      class="live-link"
-                      ><span class="pulse-dot small" aria-hidden="true"></span>Live</a
-                    >
-                    <a
-                      href="https://github.com/CookieFilled/commslink"
-                      target="_blank"
-                      rel="noreferrer"
-                      >Repo</a
-                    >
+
+                <div class="bento-body">
+                  <div>
+                    <div class="meta-row">
+                      <span class="lang"><span class="dot dot-py"></span>Python</span>
+                      <span class="mono-dim">
+                        <span data-repo-stars="ciphershred" hidden></span><span data-repo-date="ciphershred">Mar 2026</span>
+                      </span>
+                    </div>
+                    <h3>CipherShred</h3>
+                    <p class="card-text">
+                      Python file overwrite tool implementing DoD 5220.22-M and 35-pass Gutmann
+                      schedules on background threads, plus filename and metadata cleanup.
+                    </p>
+                  </div>
+                  <div class="card-foot">
+                    <span class="mono-dim">Python · Threading</span>
+                    <div class="card-links">
+                      <button type="button" class="link-btn" data-open="ciphershred">Notes</button>
+                      <a
+                        href="https://github.com/CookieFilled/CipherShred"
+                        target="_blank"
+                        rel="noreferrer"
+                        >Repo ↗</a
+                      >
+                    </div>
                   </div>
                 </div>
-              </div>
-            </article>
+              </article>
+
+              <!-- COMMSLINK: REAL BROWSER WEB CRYPTO AES-GCM DEMO -->
+              <article
+                class="bento-card project-card spotlight tilt reveal"
+                style="--delay: 140ms"
+                data-id="commslink"
+                data-category="web"
+                data-search="commslink firebase web crypto aes-gcm encrypted chat javascript"
+              >
+                <div class="demo-panel crypto-panel">
+                  <div class="demo-head">
+                    <span>AES-GCM-256 · real Web Crypto</span>
+                    <span class="mono-dim" id="crypto-mode">live</span>
+                  </div>
+                  <label for="crypto-input" class="sr-only">Test message to encrypt locally</label>
+                  <input
+                    type="text"
+                    id="crypto-input"
+                    class="crypto-input"
+                    value="hello from iacs"
+                    maxlength="48"
+                    spellcheck="false"
+                    autocomplete="off"
+                  />
+                  <div class="crypto-out" id="crypto-out">initializing subtle crypto...</div>
+                </div>
+
+                <div class="bento-body">
+                  <div>
+                    <div class="meta-row">
+                      <span class="lang"><span class="dot dot-js"></span>JavaScript</span>
+                      <span class="mono-dim">
+                        <span data-repo-stars="commslink">1 ★</span><span data-repo-date="commslink">Mar 2026</span>
+                      </span>
+                    </div>
+                    <h3>CommsLink</h3>
+                    <p class="card-text">
+                      Real-time encrypted chat room with image sharing. Messages are encrypted on
+                      the client using the browser Web Crypto AES-GCM API before syncing via
+                      Firebase.
+                    </p>
+                  </div>
+                  <div class="card-foot">
+                    <span class="mono-dim">Web Crypto · Firebase</span>
+                    <div class="card-links">
+                      <button type="button" class="link-btn" data-open="commslink">Notes</button>
+                      <a
+                        href="https://commslink.vercel.app"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="live-link"
+                        ><span class="pulse-dot tiny" aria-hidden="true"></span>Live</a
+                      >
+                      <a
+                        href="https://github.com/CookieFilled/commslink"
+                        target="_blank"
+                        rel="noreferrer"
+                        >Repo ↗</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
 
+          <!-- OTHER TOOLS & NOTEBOOKS -->
           <div class="more-wrap reveal" id="more-wrap">
             <div class="more-head">
               <h3>Other tools &amp; notebooks</h3>
@@ -493,79 +568,79 @@
                 target="_blank"
                 rel="noreferrer"
                 class="text-link"
-                >All repos on GitHub</a
+                >All repos on GitHub ↗</a
               >
             </div>
 
-            <div class="compact-list" id="more-list">
+            <div class="archive-rows" id="more-list">
               <article
-                class="compact-item spotlight"
+                class="archive-row"
                 data-id="local-workspace"
                 data-category="llm"
                 data-search="deepseek qwen local workspace python llm agents"
               >
-                <div class="compact-main">
+                <div class="archive-main">
                   <h4>DeepSeek × Qwen Local Workspace</h4>
                   <p>
                     Self-hosted Python workspace for running Qwen and DeepSeek models locally on
                     coding and document tasks.
                   </p>
                 </div>
-                <div class="compact-meta">
+                <div class="archive-meta">
                   <span class="lang"><span class="dot dot-py"></span>Python</span>
                   <span class="mono-dim" data-repo-stars="local-workspace">2 ★</span>
                   <a
                     href="https://github.com/CookieFilled/deepseek-qwen35-local-workspace"
                     target="_blank"
                     rel="noreferrer"
-                    >Repo</a
+                    >Repo ↗</a
                   >
                 </div>
               </article>
 
               <article
-                class="compact-item spotlight"
+                class="archive-row"
                 data-id="colab-studio"
                 data-category="llm"
                 data-search="qwen deepseek colab cuda llama-server novnc x11 chromium jupyter"
               >
-                <div class="compact-main">
+                <div class="archive-main">
                   <h4>Qwen-DeepSeek Colab Studio</h4>
                   <p>
                     Colab GPU notebook wiring CUDA llama-server, headless Chromium, and a live
                     X11/noVNC desktop.
                   </p>
                 </div>
-                <div class="compact-meta">
+                <div class="archive-meta">
                   <span class="lang"><span class="dot dot-nb"></span>Notebook</span>
                   <span class="mono-dim" data-repo-stars="colab-studio">2 ★</span>
                   <a
                     href="https://github.com/CookieFilled/Qwen-DeepSeek-AgenticWorkspace-Colab"
                     target="_blank"
                     rel="noreferrer"
-                    >Repo</a
+                    >Repo ↗</a
                   >
                 </div>
               </article>
 
               <article
-                class="compact-item spotlight"
+                class="archive-row"
                 data-id="zenlock"
                 data-category="web"
                 data-search="zenlock chrome edge extension javascript focus study"
               >
-                <div class="compact-main">
+                <div class="archive-main">
                   <h4>ZenLock</h4>
                   <p>
                     Browser extension that locks your currently open tabs into a focus session and
                     blocks off-list navigation.
                   </p>
                 </div>
-                <div class="compact-meta">
+                <div class="archive-meta">
                   <span class="lang"><span class="dot dot-js"></span>JavaScript</span>
                   <span class="mono-dim" data-repo-stars="zenlock"></span>
                   <a href="https://github.com/CookieFilled/zenlock" target="_blank" rel="noreferrer"
-                    >Repo</a
+                    >Repo ↗</a
                   >
                 </div>
               </article>
@@ -579,29 +654,52 @@
         </div>
       </section>
 
-      <section id="about" class="band">
+      <!-- ABOUT -->
+      <section id="about" class="section about-band">
+        <div class="watermark" id="watermark" aria-hidden="true">ψ(r,θ,φ)</div>
         <div class="wrap about-grid">
-          <div class="about-text reveal">
-            <h2>About</h2>
-            <p>
-              I'm Rudransh Kumar, a 1st-year Integrated BS-MS student majoring in Computer Science
-              at the Indian Association for the Cultivation of Science (IACS) in Kolkata, expecting
-              to graduate in 2030.
-            </p>
-            <p>
-              I mostly write Python and C and spend my time on the file-format side of scientific
-              code. Checking if a parser loses precision on a round trip, reading specs, and keeping
-              small tools light. That's how I got into PySCF, iodata, and uproot.
-            </p>
-            <p>
-              This page is plain HTML, CSS, and a small script file so it's easy to read and host
-              on GitHub Pages.
-            </p>
+          <div class="about-left reveal">
+            <div class="section-head">
+              <span class="section-index">03</span>
+              <div class="section-title-group">
+                <h2>About</h2>
+              </div>
+            </div>
+
+            <div class="about-copy">
+              <p>
+                I'm Rudransh Kumar, a 1st-year Integrated BS-MS student majoring in Computer Science
+                at the Indian Association for the Cultivation of Science (IACS) in Kolkata, expecting
+                to graduate in 2031.
+              </p>
+              <p>
+                I mostly write Python and C and spend my time on the file-format side of scientific
+                code. Checking if a parser loses precision on a round trip, reading specs, and
+                keeping small tools light. That's how I got into PySCF, iodata, and uproot.
+              </p>
+              <p>
+                This page is plain HTML, CSS, and a small script file so it's easy to read and host
+                on GitHub Pages.
+              </p>
+            </div>
           </div>
 
-          <div class="about-side spotlight tilt reveal" style="--delay: 100ms">
-            <h3>Tools &amp; interests</h3>
-            <dl class="stack-list">
+          <div class="about-right reveal" style="--delay: 90ms">
+            <div class="profile-strip">
+              <img
+                src="https://avatars.githubusercontent.com/u/225464543?v=4"
+                alt="Rudransh Kumar GitHub avatar"
+                class="avatar"
+                width="52"
+                height="52"
+              />
+              <div>
+                <p class="profile-handle">Rudransh Kumar</p>
+                <p class="profile-sub">@CookieFilled · GitHub since 2025</p>
+              </div>
+            </div>
+
+            <dl class="stack-ledger">
               <div>
                 <dt>Languages</dt>
                 <dd>Python, C, C++ (primary); Rust, JS, TS</dd>
@@ -628,24 +726,33 @@
       </section>
     </main>
 
+    <!-- MONUMENTAL CONTACT FOOTER -->
     <footer id="contact" class="site-footer">
       <div class="wrap">
-        <div class="footer-top reveal">
-          <div>
+        <div class="section-head reveal">
+          <span class="section-index">04</span>
+          <div class="section-title-group">
             <h2>Contact</h2>
-            <p class="footer-text">
+            <p>
               I'm looking for GSoC / scientific open-source projects and research internships in
               computational chemistry or physics. Email is the fastest way to reach me.
             </p>
           </div>
+        </div>
 
+        <div class="footer-cta reveal" style="--delay: 80ms">
+          <a href="mailto:rudranshku@gmail.com" class="mega-email">rudranshku@gmail.com</a>
           <div class="footer-actions">
-            <a href="mailto:rudranshku@gmail.com" class="btn btn-primary magnetic"
-              >rudranshku@gmail.com</a
-            >
             <button type="button" class="btn btn-secondary magnetic" id="copy-email">
               Copy email
             </button>
+            <a
+              href="./Rudransh_Kumar_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              class="btn btn-primary magnetic"
+              >Resume (PDF)</a
+            >
           </div>
         </div>
 
