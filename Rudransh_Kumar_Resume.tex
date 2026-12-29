@@ -1,0 +1,173 @@
+% Rudransh Kumar - Resume
+% Compile with: pdflatex Rudransh_Kumar_Resume.tex (run twice for links/metadata)
+
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.55in, top=0.48in, bottom=0.48in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+
+\definecolor{ink}{HTML}{141414}
+\definecolor{muted}{HTML}{4A4A4A}
+\definecolor{rulegray}{HTML}{B8B8B8}
+\definecolor{linkblue}{HTML}{1D4F7A}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  pdfauthor={Rudransh Kumar},
+  pdftitle={Rudransh Kumar - Resume},
+  pdfsubject={Resume}
+}
+
+\newcommand{\ressection}[1]{%
+  \vspace{11pt}%
+  {\normalsize\bfseries\uppercase\color{ink}#1}\par\vspace{2pt}%
+  {\color{rulegray}\hrule height 0.6pt}\vspace{5pt}%
+}
+
+\newcommand{\entry}[4]{%
+  \vspace{2pt}%
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{\color{ink}#1} & {\small\color{muted}#2} \\
+    \textit{\small\color{muted}#3} & {\small\color{muted}#4}
+  \end{tabular*}\par\vspace{1pt}%
+}
+
+\newcommand{\projhead}[3]{%
+  \vspace{5pt}%
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{\color{ink}#1}\hspace{4pt}{\small\color{muted}| #2} & {\small\color{muted}#3}
+  \end{tabular*}\par\vspace{2pt}%
+}
+
+\newenvironment{bullets}{%
+  \begin{list}{\textbullet}{%
+    \setlength{\leftmargin}{1.15em}%
+    \setlength{\itemsep}{1.5pt}%
+    \setlength{\topsep}{1pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+  }%
+}{%
+  \end{list}%
+}
+
+\begin{document}
+\color{ink}
+
+%---------- HEADER ----------
+\begin{center}
+  {\LARGE\bfseries Rudransh Kumar}\\[4pt]
+  {\small\color{muted}
+    Kolkata, India \;\textbullet\;
+    \href{mailto:rudranshku@gmail.com}{rudranshku@gmail.com} \;\textbullet\;
+    \href{https://github.com/CookieFilled}{github.com/CookieFilled}\\[1.5pt]
+    ORCID: \href{https://orcid.org/0009-0007-1490-9994}{0009-0007-1490-9994}
+  }
+\end{center}
+\vspace{1pt}
+
+%---------- EDUCATION ----------
+\ressection{Education}
+\entry
+  {Indian Association for the Cultivation of Science (IACS)}
+  {Kolkata, India}
+  {Integrated BS-MS, Major in Computer Science (1st Year)}
+  {Expected 2030}
+\entry
+  {St. Joseph's School}
+  {Shaktinagar}
+  {High School}
+  {}
+
+%---------- TECHNICAL SKILLS ----------
+\ressection{Technical Skills}
+\begin{tabular}{@{}p{1.55in}p{\dimexpr\textwidth-1.55in\relax}@{}}
+  \textbf{\small Languages} & {\small Python, C, C++ \textit{(primary)}; Rust, JavaScript, TypeScript \textit{(project use)}} \\[2pt]
+  \textbf{\small Scientific} & {\small PySCF, NumPy, qc-iodata, ROOT} \\[2pt]
+  \textbf{\small File Formats} & {\small Molden, FCHK, MWFN, ORCA, XYZ} \\[2pt]
+  \textbf{\small Tools} & {\small Git, GitHub, LaTeX, Win32 API, WebAssembly, Web Crypto}
+\end{tabular}\par
+
+%---------- OPEN SOURCE ----------
+\ressection{Open Source}
+{\small\color{muted}Open PRs in both repos below (nothing merged yet).}\par\vspace{2pt}
+
+\projhead
+  {theochem/iodata}
+  {Chemistry I/O}
+  {Dec 2026 \;|\; \href{https://github.com/CookieFilled/iodata}{Fork}}
+\begin{bullets}
+  \item {\small Working on chemistry file parsers (MWFN, FCHK, ORCA) and checking precision across format conversions.}
+\end{bullets}
+
+\projhead
+  {scikit-hep/uproot}
+  {Physics I/O}
+  {Dec 2026 \;|\; \href{https://github.com/CookieFilled/uproot}{Fork}}
+\begin{bullets}
+  \item {\small Looking into ROOT file reading in Python, mainly NumPy interop and C++ STL edge cases.}
+\end{bullets}
+
+%---------- PROJECTS ----------
+\ressection{Projects}
+
+\projhead
+  {S\={u}k\d{s}ma (Suksma)}
+  {Python, TypeScript, PySCF, qc-iodata}
+  {Dec 2026 \;|\; \href{https://github.com/CookieFilled/Suksma}{Repo} \;\textbullet\; \href{https://suksma-alpha.vercel.app}{Live}}
+\begin{bullets}
+  \item {\small Web workbench for running HF and DFT (B3LYP, PBE, PBE0) through PySCF 2.9.0 (\texttt{libcint}/\texttt{libxc}). Basis sets run from \texttt{sto-3g} up to \texttt{def2-tzvp} and \texttt{cc-pvdz}.}
+  \item {\small Checks Molden round-trips using \texttt{qc-iodata} 1.0.1. Pulls 3D structures from PubChem and includes a read-only MCP endpoint. Submitted to the Open Agentic Web Challenge (results pending).}
+\end{bullets}
+
+\projhead
+  {PaperGrain}
+  {Rust, Win32}
+  {Sep 2026 \;|\; \href{https://github.com/CookieFilled/papergrain}{Repo}}
+\begin{bullets}
+  \item {\small Small Windows 10/11 overlay that draws a click-through paper texture over the screen. Presets: fine, coarse, lines, parchment.}
+  \item {\small Installer is under 1 MB. Around 12--18\,MB RAM at 1080p (\textasciitilde40\,MB at 4K). No WebView2 or .NET needed.}
+\end{bullets}
+
+\projhead
+  {CipherShred}
+  {Python}
+  {Mar 2026 \;|\; \href{https://github.com/CookieFilled/CipherShred}{Repo}}
+\begin{bullets}
+  \item {\small File and folder shredder supporting DoD 5220.22-M and 35-pass Gutmann overwrites.}
+  \item {\small Writes run on a background thread so the window doesn't hang. Clears filenames and metadata before deleting.}
+\end{bullets}
+
+\projhead
+  {CommsLink}
+  {JavaScript, Web Crypto, Firebase}
+  {Mar 2026 \;|\; \href{https://github.com/CookieFilled/commslink}{Repo} \;\textbullet\; \href{https://commslink.vercel.app}{Live}}
+\begin{bullets}
+  \item {\small Chat app for text and images. Encrypts in the browser using Web Crypto AES-GCM and syncs rooms with Firebase.}
+\end{bullets}
+
+\projhead
+  {ZenLock}
+  {JavaScript, Browser Extension}
+  {Mar 2026 \;|\; \href{https://github.com/CookieFilled/zenlock}{Repo}}
+\begin{bullets}
+  \item {\small Focus extension that locks your open tabs into one session and blocks unrelated sites until you close them.}
+\end{bullets}
+
+%---------- ADDITIONAL INTERESTS ----------
+\ressection{Additional Interests}
+{\small Quantum systems, computational chemistry, scientific file formats, ab-initio numerical precision, low-level tooling, chess.}\par
+
+\end{document}
