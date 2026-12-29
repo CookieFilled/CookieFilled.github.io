@@ -28,7 +28,7 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="./style.css?v=4" />
+    <link rel="stylesheet" href="./style.css?v=5" />
   </head>
   <body>
     <header class="site-header" id="site-header">
@@ -138,14 +138,11 @@
               >
             </div>
           </div>
+        </div>
 
-          <div class="orbital-hud hero-in" style="--d: 320ms">
-            <div class="orbital-hud-top">
-              <span class="hud-label" id="orbital-label">3d<sub>z²</sub> · n=3 ℓ=2 m=0</span>
-              <span class="hud-hint">drag to rotate</span>
-            </div>
-
-            <div class="orbital-switch orbital-switch-6" role="tablist" aria-label="Hydrogen orbital selector">
+        <div class="orbital-bar">
+          <div class="wrap orbital-bar-inner">
+            <div class="orbital-tabs" role="tablist" aria-label="Hydrogen orbital selector">
               <button type="button" class="orb-btn" data-orb="2pz" role="tab" aria-selected="false">
                 2p<sub>z</sub>
               </button>
@@ -173,23 +170,31 @@
                 data-orb="cookie"
                 role="tab"
                 aria-selected="false"
-                title="Secret orbital"
+                title="Secret cookie mode"
                 aria-label="3D chocolate chip cookie"
               >
-                <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
-                  <circle cx="10" cy="10" r="8.2" fill="currentColor" opacity="0.92" />
-                  <circle cx="7" cy="7.5" r="1.35" fill="#08090B" />
-                  <circle cx="12.6" cy="8.2" r="1.15" fill="#08090B" />
-                  <circle cx="9.2" cy="13" r="1.45" fill="#08090B" />
-                  <circle cx="13.2" cy="12.6" r="0.95" fill="#08090B" />
+                <svg class="orb-cookie-icon" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8.2" fill="#E8A849" />
+                  <circle cx="7" cy="7.5" r="1.45" fill="#2A170D" />
+                  <circle cx="12.6" cy="8.2" r="1.25" fill="#2A170D" />
+                  <circle cx="9.2" cy="13" r="1.5" fill="#2A170D" />
+                  <circle cx="13.2" cy="12.6" r="1.05" fill="#2A170D" />
                 </svg>
+                <span>cookie</span>
               </button>
             </div>
 
-            <div class="phase-legend">
+            <div class="orbital-readout">
+              <span class="hud-label" id="orbital-label">3d<sub>z²</sub> · n=3 ℓ=2 m=0</span>
+              <span class="hud-sep" aria-hidden="true">·</span>
+              <span class="hud-eq" id="orbital-eq">ψ ∝ r² e⁻ʳ/³ (3cos²θ−1)</span>
+            </div>
+
+            <div class="phase-legend" id="phase-legend">
               <span><i class="swatch-pos"></i>+ψ</span>
               <span><i class="swatch-neg"></i>−ψ</span>
-              <span class="hud-eq" id="orbital-eq">ψ ∝ r² e⁻ʳ/³ (3cos²θ−1)</span>
+              <span class="hud-sep" aria-hidden="true">·</span>
+              <span class="hud-hint">drag to rotate</span>
             </div>
           </div>
         </div>
@@ -845,6 +850,6 @@
       </div>
     </dialog>
 
-    <script src="./script.js?v=4" defer></script>
+    <script src="./script.js?v=5" defer></script>
   </body>
 </html>

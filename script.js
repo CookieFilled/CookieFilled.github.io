@@ -387,6 +387,7 @@
   const heroSec = document.querySelector(".hero");
   const orbLabel = document.getElementById("orbital-label");
   const orbEq = document.getElementById("orbital-eq");
+  const phaseLegend = document.getElementById("phase-legend");
   const orbBtns = Array.from(document.querySelectorAll(".orb-btn"));
 
   if (orbCanvas && heroSec) {
@@ -452,6 +453,12 @@
       if (reducedMotion) cur = target.slice();
       if (orbLabel) orbLabel.innerHTML = ORBITALS[key].label;
       if (orbEq) orbEq.textContent = ORBITALS[key].eq;
+      if (phaseLegend) {
+        phaseLegend.innerHTML =
+          key === "cookie"
+            ? '<span><i class="swatch-pos"></i>dough</span><span><i class="swatch-choc"></i>choc</span><span><i class="swatch-salt"></i>salt</span><span class="hud-sep" aria-hidden="true">·</span><span class="hud-hint">drag to rotate</span>'
+            : '<span><i class="swatch-pos"></i>+ψ</span><span><i class="swatch-neg"></i>−ψ</span><span class="hud-sep" aria-hidden="true">·</span><span class="hud-hint">drag to rotate</span>';
+      }
       orbBtns.forEach((b) => {
         const active = b.dataset.orb === key;
         b.classList.toggle("is-active", active);
