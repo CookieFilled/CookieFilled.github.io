@@ -263,10 +263,84 @@
       },
       pMax: 92,
     },
+    cookie: {
+      label: "Cookie · 3D chocolate chip",
+      eq: "ψ ≈ dough + dark choc + salt",
+      custom: true,
+    },
   };
+
+  function sampleCookie(count) {
+    // 4th slot codes particle type: +1 = golden dough, -2 = chocolate chip, +3 = flaky sea salt
+    const pts = new Float32Array(count * 4);
+    const R = 0.88;
+    const T = 0.2;
+    const chips = [
+      [0.18, 0.22, 1], [-0.36, 0.14, 1], [0.46, -0.24, 1], [-0.14, -0.44, 1],
+      [-0.56, -0.28, 1], [0.06, 0.56, 1], [0.54, 0.28, 1], [-0.28, 0.48, 1],
+      [0.24, -0.18, -1], [-0.32, 0.22, -1], [0.42, 0.34, -1], [-0.08, -0.52, -1],
+      [-0.48, -0.22, -1], [0.05, 0.36, -1], [0.52, -0.28, -1],
+    ];
+    const salts = [
+      [0.02, -0.08], [-0.22, 0.3], [0.34, 0.08], [-0.46, 0.02],
+      [0.28, -0.46], [-0.06, 0.46], [0.42, 0.48], [-0.24, -0.24],
+    ];
+    const saltCount = Math.floor(count * 0.035);
+    const chipCount = Math.floor(count * 0.24);
+    const doughCount = count - chipCount - saltCount;
+
+    let idx = 0;
+    const edgeR = (phi) => R * (1 + 0.045 * Math.sin(5 * phi) + 0.03 * Math.cos(7 * phi + 0.8));
+
+    // Baked dough volume (slightly domed disc tilted gently for 3D legibility)
+    for (let i = 0; i < doughCount; i++) {
+      const phi = Math.random() * Math.PI * 2;
+      const rad = Math.sqrt(Math.random()) * edgeR(phi);
+      const dome = T * Math.sqrt(Math.max(0.08, 1 - Math.pow(rad / R, 2) * 0.72));
+      const y = (Math.random() * 2 - 1) * dome;
+      const bump = (Math.random() - 0.5) * 0.035;
+      pts[idx++] = Math.cos(phi) * rad;
+      pts[idx++] = y + bump;
+      pts[idx++] = Math.sin(phi) * rad;
+      pts[idx++] = 1;
+    }
+
+    // Embedded dark chocolate chunks on top and bottom faces
+    for (let i = 0; i < chipCount; i++) {
+      const chip = chips[i % chips.length];
+      const cr = 0.085 + (i % 3) * 0.015;
+      const a = Math.random() * Math.PI * 2;
+      const dr = Math.sqrt(Math.random()) * cr;
+      const cx = chip[0] + Math.cos(a) * dr;
+      const cz = chip[1] + Math.sin(a) * dr;
+      const rad = Math.hypot(cx, cz);
+      const faceY = T * Math.sqrt(Math.max(0.1, 1 - Math.pow(rad / R, 2) * 0.72));
+      const y = chip[2] * (faceY * 0.86 + Math.random() * 0.06);
+      pts[idx++] = cx;
+      pts[idx++] = y;
+      pts[idx++] = cz;
+      pts[idx++] = -2;
+    }
+
+    // Flaky sea salt glints on top surface
+    for (let i = 0; i < saltCount; i++) {
+      const s = salts[i % salts.length];
+      const cx = s[0] + (Math.random() - 0.5) * 0.05;
+      const cz = s[1] + (Math.random() - 0.5) * 0.05;
+      const rad = Math.hypot(cx, cz);
+      const faceY = T * Math.sqrt(Math.max(0.1, 1 - Math.pow(rad / R, 2) * 0.72));
+      pts[idx++] = cx;
+      pts[idx++] = faceY + 0.035;
+      pts[idx++] = cz;
+      pts[idx++] = 3;
+    }
+
+    return pts;
+  }
 
   function sampleOrbital(key, count) {
     const spec = ORBITALS[key];
+    if (spec.custom && key === "cookie") return sampleCookie(count);
     const pts = new Float32Array(count * 4); // x, y, z, phase(+1/-1)
     let filled = 0;
     let guard = 0;
@@ -343,6 +417,8 @@
     }
     const spritePos = makeGlowSprite(242, 178, 84);
     const spriteNeg = makeGlowSprite(107, 172, 240);
+    const spriteSalt = makeGlowSprite(255, 250, 242);
+    const spriteChoc = makeGlowSprite(122, 66, 34);
 
     let width = 0;
     let height = 0;
@@ -447,15 +523,18 @@
 
       ctx.globalCompositeOperation = "lighter";
 
-      // Subtle reference nucleus + faint equatorial axis ring
-      ctx.save();
-      ctx.strokeStyle = "rgba(242, 239, 233, 0.07)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, scale * 0.72, scale * 0.72 * Math.abs(sinX) + 4, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
+      // Subtle reference nucleus + faint equatorial axis ring (skip ring in cookie mode)
+      if (currentKey !== "cookie") {
+        ctx.save();
+        ctx.strokeStyle = "rgba(242, 239, 233, 0.07)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, scale * 0.72, scale * 0.72 * Math.abs(sinX) + 4, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
 
+      const chocQueue = [];
       for (let i = 0; i < COUNT; i++) {
         const idx = i * 4;
         const x0 = cur[idx];
@@ -476,10 +555,37 @@
         const sy = cy + y2 * scale * depth;
         if (sx < -20 || sx > width + 20 || sy < -20 || sy > height + 20) continue;
 
-        const size = (4.2 + depth * 5.2);
-        const alpha = Math.min(0.88, Math.max(0.08, (depth - 0.36) * 1.18));
+        if (phase === -2) {
+          chocQueue.push(sx, sy, depth);
+          continue;
+        }
+
+        const size = phase === 3 ? 4.8 + depth * 5.2 : 4.2 + depth * 5.2;
+        const alpha =
+          phase === 3
+            ? Math.min(0.95, Math.max(0.25, depth))
+            : Math.min(0.88, Math.max(0.08, (depth - 0.36) * 1.18));
         ctx.globalAlpha = alpha;
-        ctx.drawImage(phase >= 0 ? spritePos : spriteNeg, sx - size / 2, sy - size / 2, size, size);
+        const spr = phase === 3 ? spriteSalt : phase >= 0 ? spritePos : spriteNeg;
+        ctx.drawImage(spr, sx - size / 2, sy - size / 2, size, size);
+      }
+
+      // Render chocolate chunks in source-over so they read rich and dark over golden dough
+      if (chocQueue.length > 0) {
+        ctx.globalCompositeOperation = "source-over";
+        for (let i = 0; i < chocQueue.length; i += 3) {
+          const sx = chocQueue[i];
+          const sy = chocQueue[i + 1];
+          const depth = chocQueue[i + 2];
+          const size = 5 + depth * 6;
+          ctx.globalAlpha = Math.min(0.92, Math.max(0.25, (depth - 0.3) * 1.2));
+          ctx.fillStyle = "#26130A";
+          ctx.beginPath();
+          ctx.arc(sx, sy, size * 0.34, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 0.28;
+          ctx.drawImage(spriteChoc, sx - size * 0.55, sy - size * 0.55, size * 1.1, size * 1.1);
+        }
       }
 
       ctx.globalAlpha = 1;
@@ -922,10 +1028,48 @@
     if (rafCrumbs === null) rafCrumbs = requestAnimationFrame(step);
   }
 
+  const brandCookie = document.getElementById("brand-cookie");
+  if (brandCookie) {
+    brandCookie.addEventListener("click", (event) => {
+      const rect = brandCookie.getBoundingClientRect();
+      dropCrumbs(event.clientX || rect.left + rect.width / 2, event.clientY || rect.bottom);
+    });
+  }
+
+  // Progressive bites on footer cookie SVG
+  const biteEls = [
+    document.getElementById("bite-1"),
+    document.getElementById("bite-2"),
+    document.getElementById("bite-3"),
+  ];
+  function updateBites(n) {
+    const stage = n % 4;
+    const radii = [5.4, 5.2, 5.8];
+    biteEls.forEach((el, i) => {
+      if (el) el.setAttribute("r", i < stage ? String(radii[i]) : "0");
+    });
+  }
+  updateBites(cookies);
+
+  function popPlusOne(x, y) {
+    if (reducedMotion) return;
+    const el = document.createElement("span");
+    el.className = "plus-one-crumb";
+    el.textContent = "+1";
+    el.style.left = `${x}px`;
+    el.style.top = `${y - 8}px`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 700);
+  }
+
   if (cookieBtn) {
     cookieBtn.addEventListener("click", (event) => {
       cookies += 1;
       if (cookieCountEl) cookieCountEl.textContent = String(cookies);
+      updateBites(cookies);
+      cookieBtn.classList.remove("is-chomp");
+      void cookieBtn.offsetWidth;
+      cookieBtn.classList.add("is-chomp");
       try {
         localStorage.setItem(COOKIE_KEY, String(cookies));
       } catch {
@@ -933,10 +1077,21 @@
       }
       if (cookieMsgEl) {
         cookieMsgEl.textContent =
-          cookies === 1 ? "1 taken." : cookies >= 10 ? "Okay, that's plenty." : "";
+          cookies === 1
+            ? "warm."
+            : cookies === 5
+              ? "5 cookies."
+              : cookies === 10
+                ? "jar's running low."
+                : cookies >= 25
+                  ? "okay go study."
+                  : "";
       }
       const rect = cookieBtn.getBoundingClientRect();
-      dropCrumbs(event.clientX || rect.left + rect.width / 2, event.clientY || rect.top);
+      const x = event.clientX || rect.left + rect.width / 2;
+      const y = event.clientY || rect.top;
+      popPlusOne(x, y);
+      dropCrumbs(x, y);
     });
   }
 

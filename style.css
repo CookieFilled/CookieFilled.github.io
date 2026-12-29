@@ -108,27 +108,15 @@ input {
   white-space: nowrap;
 }
 
-.brand-mark {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.brand-mark span {
+.brand-cookie {
   display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(232, 168, 73, 0.38));
+  transition: transform 280ms var(--ease);
 }
 
-.m-pos {
-  background: var(--pos);
-  box-shadow: 0 0 10px rgba(232, 168, 73, 0.7);
-}
-
-.m-neg {
-  background: var(--neg);
-  box-shadow: 0 0 10px rgba(107, 166, 232, 0.6);
+.brand:hover .brand-cookie {
+  transform: rotate(-18deg) scale(1.08);
 }
 
 .nav-desktop {
@@ -511,13 +499,25 @@ input {
 
 .orbital-switch {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 4px;
   margin: 12px 0;
   padding: 4px;
   border-radius: 9px;
   background: rgba(8, 9, 11, 0.75);
   border: 1px solid var(--rule);
+}
+
+.orb-cookie {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pos);
+}
+
+.orb-cookie.is-active {
+  background: var(--pos);
+  color: #08090b;
 }
 
 .orb-btn {
@@ -1603,17 +1603,64 @@ input {
 }
 
 .cookie-btn {
-  padding: 0;
-  background: none;
-  border: none;
-  color: var(--muted);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: rgba(232, 168, 73, 0.06);
+  color: var(--ink);
   font-family: var(--font-mono);
   font-size: 12.5px;
   cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 140ms var(--ease);
 }
 
 .cookie-btn:hover {
-  color: var(--pos);
+  border-color: var(--pos);
+  background: rgba(232, 168, 73, 0.14);
+}
+
+.cookie-btn:active {
+  transform: scale(0.95);
+}
+
+.cookie-svg {
+  display: block;
+  transition: transform 240ms var(--ease);
+}
+
+.cookie-btn:hover .cookie-svg {
+  transform: rotate(-12deg) scale(1.06);
+}
+
+.cookie-btn.is-chomp .cookie-svg {
+  animation: cookie-chomp 260ms var(--ease);
+}
+
+@keyframes cookie-chomp {
+  0% { transform: scale(1) rotate(0deg); }
+  40% { transform: scale(0.82) rotate(-14deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.plus-one-crumb {
+  position: fixed;
+  pointer-events: none;
+  z-index: 65;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pos-bright);
+  animation: float-up 680ms var(--ease) forwards;
+}
+
+@keyframes float-up {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.85); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -32px) scale(1.05); }
 }
 
 .cookie-msg {
