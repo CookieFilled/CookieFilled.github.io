@@ -22,21 +22,27 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a href="#top" class="brand">@CookieFilled</a>
+        <a href="#top" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          @CookieFilled
+        </a>
 
         <nav class="nav-desktop" aria-label="Primary">
-          <a href="#open-source">Open source</a>
-          <a href="#projects">Projects</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+          <a href="#open-source" data-nav="open-source">Open source</a>
+          <a href="#projects" data-nav="projects">Projects</a>
+          <a href="#about" data-nav="about">About</a>
+          <a href="#contact" data-nav="contact">Contact</a>
           <a href="./Rudransh_Kumar_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
           <a
             href="https://github.com/CookieFilled"
@@ -67,90 +73,107 @@
         <a href="./Rudransh_Kumar_Resume.pdf" target="_blank" rel="noreferrer">Resume (PDF)</a>
         <a href="https://github.com/CookieFilled" target="_blank" rel="noreferrer">GitHub</a>
       </nav>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     </header>
 
     <main id="top">
-      <section class="wrap hero">
-        <div class="hero-main">
-          <h1>Rudransh Kumar</h1>
-          <p class="hero-role">BS-MS Computer Science (1st Year), IACS Kolkata · Expected 2030</p>
-          <p class="hero-bio">
-            I mostly write in Python and C, building scientific file parsers, small desktop tools,
-            and a few web apps for quantum chemistry. Right now I spend most of my free time
-            digging through wavefunction and logfile formats like Molden, FCHK, MWFN, ORCA, and
-            ROOT.
-          </p>
+      <section class="hero-band">
+        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
 
-          <div class="hero-actions">
-            <a
-              href="./Rudransh_Kumar_Resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              class="btn btn-primary"
-              >Resume (PDF)</a
-            >
-            <a href="mailto:rudranshku@gmail.com" class="btn btn-secondary">Email me</a>
-            <a
-              href="https://github.com/CookieFilled"
-              target="_blank"
-              rel="noreferrer"
-              class="btn btn-ghost"
-              >github.com/CookieFilled</a
-            >
+        <div class="wrap hero">
+          <div class="hero-main">
+            <p class="hero-kicker hero-in" style="--d: 0ms">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Kolkata, India · @CookieFilled
+            </p>
+            <h1 class="hero-in" style="--d: 70ms">Rudransh Kumar</h1>
+            <p class="hero-role hero-in" style="--d: 140ms">
+              BS-MS Computer Science (1st Year), IACS Kolkata · Expected 2030
+            </p>
+            <p class="hero-bio hero-in" style="--d: 210ms">
+              I mostly write in Python and C, building scientific file parsers, small desktop tools,
+              and a few web apps for quantum chemistry. Right now I spend most of my free time
+              digging through wavefunction and logfile formats like Molden, FCHK, MWFN, ORCA, and
+              ROOT.
+            </p>
+
+            <div class="hero-actions hero-in" style="--d: 280ms">
+              <a
+                href="./Rudransh_Kumar_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                class="btn btn-primary magnetic"
+                >Resume (PDF)</a
+              >
+              <a href="mailto:rudranshku@gmail.com" class="btn btn-secondary magnetic">Email me</a>
+              <a
+                href="https://github.com/CookieFilled"
+                target="_blank"
+                rel="noreferrer"
+                class="btn btn-ghost magnetic"
+                >github.com/CookieFilled</a
+              >
+            </div>
           </div>
+
+          <aside class="profile-card spotlight tilt hero-in" style="--d: 190ms" aria-label="GitHub profile summary">
+            <div class="profile-head">
+              <img
+                src="https://avatars.githubusercontent.com/u/225464543?v=4"
+                alt="Rudransh Kumar GitHub avatar"
+                class="avatar"
+                width="52"
+                height="52"
+              />
+              <div>
+                <p class="profile-handle">@CookieFilled</p>
+                <p class="profile-sub">GitHub since 2025</p>
+              </div>
+            </div>
+
+            <dl class="profile-stats">
+              <div>
+                <dt>Public repos</dt>
+                <dd id="stat-repos" data-count>18</dd>
+              </div>
+              <div>
+                <dt>Scientific forks</dt>
+                <dd>2</dd>
+              </div>
+              <div>
+                <dt>Total stars</dt>
+                <dd id="stat-stars" data-count>12</dd>
+              </div>
+              <div>
+                <dt>Graduating</dt>
+                <dd>2030</dd>
+              </div>
+              <div>
+                <dt>ORCID</dt>
+                <dd>
+                  <a
+                    href="https://orcid.org/0009-0007-1490-9994"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="text-link"
+                    >0009-0007-1490-9994</a
+                  >
+                </dd>
+              </div>
+            </dl>
+          </aside>
         </div>
 
-        <aside class="profile-card" aria-label="GitHub profile summary">
-          <div class="profile-head">
-            <img
-              src="https://avatars.githubusercontent.com/u/225464543?v=4"
-              alt="Rudransh Kumar GitHub avatar"
-              class="avatar"
-              width="44"
-              height="44"
-            />
-            <div>
-              <p class="profile-handle">@CookieFilled</p>
-              <p class="profile-sub">GitHub since 2025</p>
-            </div>
-          </div>
-
-          <dl class="profile-stats">
-            <div>
-              <dt>Public repos</dt>
-              <dd id="stat-repos">17</dd>
-            </div>
-            <div>
-              <dt>Scientific forks</dt>
-              <dd>2</dd>
-            </div>
-            <div>
-              <dt>Total stars</dt>
-              <dd id="stat-stars">11</dd>
-            </div>
-            <div>
-              <dt>Graduating</dt>
-              <dd>2030</dd>
-            </div>
-            <div>
-              <dt>ORCID</dt>
-              <dd>
-                <a
-                  href="https://orcid.org/0009-0007-1490-9994"
-                  target="_blank"
-                  rel="noreferrer"
-                  class="text-link"
-                  >0009-0007-1490-9994</a
-                >
-              </dd>
-            </div>
-          </dl>
-        </aside>
+        <a href="#open-source" class="scroll-cue" aria-label="Scroll to Open source">
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+        </a>
       </section>
 
       <section id="open-source" class="band">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <h2>Open source</h2>
             <p>
               Open PRs in both repos below (nothing merged yet).
@@ -158,7 +181,7 @@
           </div>
 
           <div class="oss-grid">
-            <article class="card oss-card">
+            <article class="card oss-card spotlight tilt reveal" style="--delay: 60ms">
               <div>
                 <p class="eyebrow">Chemistry I/O</p>
                 <h3 class="mono-title">theochem/iodata</h3>
@@ -180,7 +203,7 @@
               </div>
             </article>
 
-            <article class="card oss-card">
+            <article class="card oss-card spotlight tilt reveal" style="--delay: 140ms">
               <div>
                 <p class="eyebrow">Physics I/O</p>
                 <h3 class="mono-title">scikit-hep/uproot</h3>
@@ -203,7 +226,7 @@
             </article>
           </div>
 
-          <p class="oss-note">
+          <p class="oss-note reveal" style="--delay: 180ms">
             Also keeping a recent fork of
             <a href="https://github.com/CookieFilled/Dendrite" target="_blank" rel="noreferrer"
               >Dendrite</a
@@ -214,13 +237,14 @@
 
       <section id="projects" class="section">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <h2>Projects</h2>
             <p>A few projects I've worked on, plus smaller tools below.</p>
           </div>
 
-          <div class="filter-bar">
-            <div class="tabs" role="tablist" aria-label="Filter projects">
+          <div class="filter-bar reveal" style="--delay: 60ms">
+            <div class="tabs" id="filter-tabs" role="tablist" aria-label="Filter projects">
+              <div class="tab-pill" id="tab-pill" aria-hidden="true"></div>
               <button type="button" class="tab is-active" data-filter="all" aria-selected="true">
                 All
               </button>
@@ -251,7 +275,7 @@
 
           <div class="projects-grid" id="featured-grid">
             <article
-              class="card project-card lead-card"
+              class="card project-card lead-card spotlight reveal"
               data-id="suksma"
               data-category="science"
               data-search="suksma quantum chemistry pyscf qc-iodata molden mcp typescript dft hf"
@@ -281,8 +305,12 @@
                   <span class="mono-dim">PySCF · qc-iodata · MCP</span>
                   <div class="card-links">
                     <button type="button" class="link-btn" data-open="suksma">Notes</button>
-                    <a href="https://suksma-alpha.vercel.app" target="_blank" rel="noreferrer"
-                      >Live</a
+                    <a
+                      href="https://suksma-alpha.vercel.app"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="live-link"
+                      ><span class="pulse-dot small" aria-hidden="true"></span>Live</a
                     >
                     <a href="https://github.com/CookieFilled/Suksma" target="_blank" rel="noreferrer"
                       >Repo</a
@@ -293,7 +321,8 @@
             </article>
 
             <article
-              class="card project-card"
+              class="card project-card spotlight tilt reveal"
+              style="--delay: 50ms"
               data-id="papergrain"
               data-category="tools"
               data-search="papergrain rust win32 windows overlay texture mit"
@@ -352,23 +381,24 @@
             </article>
 
             <article
-              class="card project-card"
+              class="card project-card spotlight tilt reveal"
+              style="--delay: 120ms"
               data-id="ciphershred"
               data-category="tools"
               data-search="ciphershred python security dod gutmann overwrite shred"
             >
-              <div class="preview preview-term" aria-hidden="true">
+              <div class="preview preview-term preview-shred" aria-hidden="true">
                 <div class="preview-top">
                   <span>ciphershred</span>
                   <span>DoD / Gutmann</span>
                 </div>
                 <div class="term-rows">
-                  <div><span class="amber">01/03</span><span>0x00000000</span><span class="dim">zero</span></div>
-                  <div><span class="amber">02/03</span><span>0xFFFFFFFF</span><span class="dim">ones</span></div>
-                  <div><span class="amber">03/03</span><span>urandom()</span><span class="dim">rand</span></div>
-                  <div><span class="amber">scrub</span><span>rename + unlink</span><span class="dim">meta</span></div>
+                  <div class="shred-row" style="--i: 0"><span class="amber">01/03</span><span>0x00000000</span><span class="dim">zero</span></div>
+                  <div class="shred-row" style="--i: 1"><span class="amber">02/03</span><span>0xFFFFFFFF</span><span class="dim">ones</span></div>
+                  <div class="shred-row" style="--i: 2"><span class="amber">03/03</span><span>urandom()</span><span class="dim">rand</span></div>
+                  <div class="shred-row" style="--i: 3"><span class="amber">scrub</span><span>rename + unlink</span><span class="dim">meta</span></div>
                 </div>
-                <span class="preview-foot">background thread queue</span>
+                <div class="shred-progress"><span></span></div>
               </div>
               <div class="project-body">
                 <div>
@@ -400,12 +430,13 @@
             </article>
 
             <article
-              class="card project-card"
+              class="card project-card spotlight tilt reveal"
+              style="--delay: 190ms"
               data-id="commslink"
               data-category="web"
               data-search="commslink firebase web crypto aes-gcm encrypted chat javascript"
             >
-              <div class="preview preview-term" aria-hidden="true">
+              <div class="preview preview-term preview-comms" aria-hidden="true">
                 <div class="preview-top">
                   <span>commslink</span>
                   <span>Web Crypto</span>
@@ -413,7 +444,7 @@
                 <div class="term-rows">
                   <div><span class="amber">alg</span><span>AES-GCM-256</span><span class="dim">client</span></div>
                   <div><span class="amber">sync</span><span>Firebase RTDB</span><span class="dim">room</span></div>
-                  <div><span class="amber">data</span><span>text + images</span><span class="dim">e2e</span></div>
+                  <div><span class="amber">data</span><span class="cipher-text" id="cipher-text">7f3a · c91e · b402</span><span class="dim">e2e</span></div>
                 </div>
                 <span class="preview-foot">keys stay in the browser</span>
               </div>
@@ -435,7 +466,13 @@
                   <span class="mono-dim">Web Crypto · Firebase</span>
                   <div class="card-links">
                     <button type="button" class="link-btn" data-open="commslink">Notes</button>
-                    <a href="https://commslink.vercel.app" target="_blank" rel="noreferrer">Live</a>
+                    <a
+                      href="https://commslink.vercel.app"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="live-link"
+                      ><span class="pulse-dot small" aria-hidden="true"></span>Live</a
+                    >
                     <a
                       href="https://github.com/CookieFilled/commslink"
                       target="_blank"
@@ -448,7 +485,7 @@
             </article>
           </div>
 
-          <div class="more-wrap" id="more-wrap">
+          <div class="more-wrap reveal" id="more-wrap">
             <div class="more-head">
               <h3>Other tools &amp; notebooks</h3>
               <a
@@ -462,7 +499,7 @@
 
             <div class="compact-list" id="more-list">
               <article
-                class="compact-item"
+                class="compact-item spotlight"
                 data-id="local-workspace"
                 data-category="llm"
                 data-search="deepseek qwen local workspace python llm agents"
@@ -487,7 +524,7 @@
               </article>
 
               <article
-                class="compact-item"
+                class="compact-item spotlight"
                 data-id="colab-studio"
                 data-category="llm"
                 data-search="qwen deepseek colab cuda llama-server novnc x11 chromium jupyter"
@@ -512,7 +549,7 @@
               </article>
 
               <article
-                class="compact-item"
+                class="compact-item spotlight"
                 data-id="zenlock"
                 data-category="web"
                 data-search="zenlock chrome edge extension javascript focus study"
@@ -544,7 +581,7 @@
 
       <section id="about" class="band">
         <div class="wrap about-grid">
-          <div class="about-text">
+          <div class="about-text reveal">
             <h2>About</h2>
             <p>
               I'm Rudransh Kumar, a 1st-year Integrated BS-MS student majoring in Computer Science
@@ -562,7 +599,7 @@
             </p>
           </div>
 
-          <div class="about-side">
+          <div class="about-side spotlight tilt reveal" style="--delay: 100ms">
             <h3>Tools &amp; interests</h3>
             <dl class="stack-list">
               <div>
@@ -593,7 +630,7 @@
 
     <footer id="contact" class="site-footer">
       <div class="wrap">
-        <div class="footer-top">
+        <div class="footer-top reveal">
           <div>
             <h2>Contact</h2>
             <p class="footer-text">
@@ -603,8 +640,12 @@
           </div>
 
           <div class="footer-actions">
-            <a href="mailto:rudranshku@gmail.com" class="btn btn-primary">rudranshku@gmail.com</a>
-            <button type="button" class="btn btn-secondary" id="copy-email">Copy email</button>
+            <a href="mailto:rudranshku@gmail.com" class="btn btn-primary magnetic"
+              >rudranshku@gmail.com</a
+            >
+            <button type="button" class="btn btn-secondary magnetic" id="copy-email">
+              Copy email
+            </button>
           </div>
         </div>
 
